@@ -1,8 +1,10 @@
-# Install everything the FM_yield_curve notebooks and tests need with:
+# Everything the FM_yield_curve notebooks and tests need. Install with:
 #     pip install -r requirements.txt
+# Last tested on 23 December 2026 with Python 3.13 and ipykernel 7.4.0,
+# numpy 2.5.5, pandas 3.1.2, matplotlib 3.11.2, scipy 1.18.1, pytest 9.2.0.
 ipykernel
-numpy
-pandas
-matplotlib
-graphviz
-pytest
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
+scipy>=1.11
+pytest>=8

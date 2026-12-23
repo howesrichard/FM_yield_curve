@@ -1,0 +1,12 @@
+instrument,maturity_years,yield_percent,coupon_percent,frequency,source
+bank_bill,0.25,4.94,,,RBA F1 FIRMMBAB90D
+bank_bill,0.50,5.22,,,RBA F1 FIRMMBAB180D
+par_bond,1.00,4.968,4.968,2,interpolated
+par_bond,1.50,4.717,4.717,2,interpolated
+par_bond,2.00,4.465,4.465,2,RBA F2 FCMYGBAG2D
+par_bond,2.50,4.396,4.396,2,interpolated
+par_bond,3.00,4.326,4.326,2,RBA F2 FCMYGBAG3D
+par_bond,3.50,4.330,4.330,2,interpolated
+par_bond,4.00,4.333,4.333,2,interpolated
+par_bond,4.50,4.337,4.337,2,interpolated
+par_bond,5.00,4.340,4.340,2,RBA F2 FCMYGBAG5D

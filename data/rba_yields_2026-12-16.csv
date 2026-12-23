@@ -1,0 +1,8 @@
+date,instrument,tenor,maturity_years,days,yield_percent,yield_basis,rba_table,series_id
+16-Dec-2026,bank_bill,1 month,0.082192,30,4.81,"simple interest, actual/365",F1,FIRMMBAB30D
+16-Dec-2026,bank_bill,3 months,0.246575,90,4.94,"simple interest, actual/365",F1,FIRMMBAB90D
+16-Dec-2026,bank_bill,6 months,0.493151,180,5.22,"simple interest, actual/365",F1,FIRMMBAB180D
+16-Dec-2026,government_bond,2 years,2.000000,,4.465,compounded twice a year,F2,FCMYGBAG2D
+16-Dec-2026,government_bond,3 years,3.000000,,4.326,compounded twice a year,F2,FCMYGBAG3D
+16-Dec-2026,government_bond,5 years,5.000000,,4.340,compounded twice a year,F2,FCMYGBAG5D
+16-Dec-2026,government_bond,10 years,10.000000,,4.668,compounded twice a year,F2,FCMYGBAG10D
