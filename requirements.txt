@@ -1,5 +1,8 @@
-pandas
+# Install everything the FM_yield_curve notebooks and tests need with:
+#     pip install -r requirements.txt
+ipykernel
 numpy
-math
-tabulate
+pandas
+matplotlib
+graphviz
 pytest

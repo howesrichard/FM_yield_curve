@@ -1,13 +1,23 @@
 # Python cache files
-*.pyc
-*.pyo
-*.pyd
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
-# Jupyter Notebook checkpoints and metadata
+# Virtual environments and local settings
+.venv/
+venv/
+.env
+
+# Created by "pip install -e ."
+*.egg-info/
+build/
+
+# Jupyter Notebook checkpoints
 .ipynb_checkpoints/
-*/.ipynb_checkpoints/
+
+# Files written by notebooks
+output/
+class_diagram.png
 
 # VS Code settings (optional)
 .vscode/
