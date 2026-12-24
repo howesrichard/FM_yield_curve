@@ -1,13 +1,20 @@
-# Python cache files
-*.pyc
-*.pyo
-*.pyd
+# Written by the notebooks and the AI session
+output/
+*.html
+*.pdf
+
+# The day's lab, saved here by participants: it is not part of this repository
+*_lab[0-9]*.ipynb
+
+# Python and Jupyter housekeeping
 __pycache__/
-*.py[cod]
-
-# Jupyter Notebook checkpoints and metadata
+*.pyc
 .ipynb_checkpoints/
-*/.ipynb_checkpoints/
+.venv/
+.env
+.pytest_cache/
+.DS_Store
 
-# VS Code settings (optional)
-.vscode/
+# Written by "pip install ." when another repository installs the modules
+*.egg-info/
+build/
