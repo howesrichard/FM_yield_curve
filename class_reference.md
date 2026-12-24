@@ -5,15 +5,15 @@ notebook, and this page only lists what the finished code in the three modules d
 
 | Class or module | Taught in |
 |---|---|
-| `rate_tools.py` | notebook 1 (sections 2 to 7) and notebook 2 (section 3) |
-| `CashFlows` | notebook 3, sections 8 and 9 |
-| `BankBill` | notebook 4, sections 1 and 2 |
-| `Bond` | notebook 4, sections 3 and 4 |
-| `Portfolio` | notebook 4, section 6 |
-| `exp_interp` | notebook 2, section 4 |
-| `ZeroCurve` | notebook 5 |
-| `YieldCurve` | notebook 6 |
-| `dv01`, `curve_duration`, `zero_curve_from_csv` | notebook 7 |
+| `rate_tools.py` | notebook 1, sections 2 to 7 and G1 to G4 |
+| `CashFlows` | notebook 2, section 7 |
+| `BankBill` | notebook 3, sections 1 and 2 |
+| `Bond` | notebook 3, sections 3, 4 and G2 |
+| `Portfolio` | notebook 3, section 6 |
+| `exp_interp` | notebook 1, section 8 |
+| `ZeroCurve` | notebook 4, sections 1 to 3 and G2 |
+| `YieldCurve` | notebook 5, sections 4 and 5 |
+| `dv01`, `curve_duration`, `zero_curve_from_csv` | notebook 6, sections 1 to 3 |
 
 ## The class diagram
 
@@ -69,6 +69,9 @@ Inherits from: nothing.
 | `clear_cash_flows()` | nothing; empties both lists | |
 | `set_cash_flows()` | `None`; does nothing here. Child classes override it to rebuild their own cash flows | |
 | `print(cash_flows)` | `CashFlows(3 cash flows)` | |
+
+To change the cash flows of a child of `BankBill` or `Bond`, override the helper
+`_build_cash_flows()`, not `set_cash_flows()`: the constructors and every setter call the helper.
 
 ```python
 flows = CashFlows()
@@ -378,7 +381,7 @@ After any change the cash flow list is rebuilt from the current price.
 
 ---
 
-## Simplifications in this week's code and curve
+## Simplifications in the code and the curve
 
 A real bond pricer and a real curve builder handle each of these. None changes the ideas.
 

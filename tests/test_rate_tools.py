@@ -1,6 +1,6 @@
 """Tests for rate_tools.py. Run with: python3 -m pytest
 
-The expected values are the ones worked through in notebooks 1 and 2.
+The expected values are the ones worked through in notebook 1.
 """
 
 import math

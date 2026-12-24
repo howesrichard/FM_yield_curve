@@ -1,6 +1,6 @@
 # Data files for FM_yield_curve
 
-Three small files. Every notebook this week runs from them, with no network connection.
+Three small files. Every notebook runs from them, with no network connection.
 
 ### rba_yields_2026-12-16.csv
 
@@ -43,7 +43,7 @@ Caveats:           The RBA's titles for the bill series are "EOD 1-month BABs/NC
 ### bootstrap_inputs_2026-12-16.csv
 
 ```text
-What it is:        The eleven instruments notebook 6 bootstraps: two bank bills and nine
+What it is:        The eleven instruments notebook 5 bootstraps: two bank bills and nine
                    par bonds, one every half year out to 5 years.
 Source:            Derived from rba_yields_2026-12-16.csv.
 Retrieved:         23 December 2026. Snapshot date: 16 December 2026.
@@ -73,11 +73,11 @@ Caveats:           Five numbers are published (the 3-month and 6-month bill rate
 
 ```text
 What it is:        The zero curve bootstrapped from bootstrap_inputs_2026-12-16.csv:
-                   eleven nodes from 0.25 to 5 years. Notebook 7 loads it.
+                   eleven nodes from 0.25 to 5 years. Notebook 6 loads it.
 Source:            Derived from bootstrap_inputs_2026-12-16.csv.
 Retrieved:         23 December 2026. Snapshot date: 16 December 2026.
 How it was made:   python3 tools/build_data.py, which bootstraps the inputs with
-                   YieldCurve. The same loop is in notebook 6 section 8 and in
+                   YieldCurve. The same loop is in notebook 5 section 6 and in
                    tests/test_data.py, which checks that it still reproduces this file.
 Shape:             11 rows by 3 columns.
 Columns and units: maturity_years (years); zero_rate (a decimal, continuously
@@ -85,11 +85,11 @@ Columns and units: maturity_years (years); zero_rate (a decimal, continuously
                    places).
 Price basis:       not a price file.
 Missing values:    none.
-Caveats:           A teaching curve with the simplifications listed in notebook 6
-                   section 11 (it mixes bank bills and government bonds, among others).
-                   FM_options (week 6) holds a byte-for-byte copy of this file, SHA-256
+Caveats:           A teaching curve with the simplifications listed in notebook 5
+                   section G6 (it mixes bank bills and government bonds, among others).
+                   FM_options (Day 6) holds a byte-for-byte copy of this file, SHA-256
                    5d838994ce043eefdcf17b1209602e26b96ff0957e8126208a030e31e33592d0.
-                   If this file is ever rebuilt, both weeks change together.
+                   If this file is ever rebuilt, both repositories change together.
                    Redistribution and attribution terms for RBA data are for the course
                    owner to confirm (see "Terms of use" below).
 ```
@@ -115,7 +115,7 @@ has not been checked.
 
 ## Using these files
 
-The notebooks run from these files. The live download in notebook 6 is optional
+The notebooks run from these files. The live download in notebook 5 is optional
 (`USE_LIVE_DATA = True`) and gives a later date and different numbers. Rerunning
 `tools/build_data.py` with a different snapshot date changes the numbers quoted in the
 notebooks, so the course refreshes all its snapshots together once a year and recomputes the

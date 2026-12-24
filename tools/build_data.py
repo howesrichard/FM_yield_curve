@@ -4,7 +4,7 @@ For maintainers only: students do not need to run this. The notebooks read
 the committed files. Running it on a later date does NOT change the snapshot
 date (it is fixed below), but changing SNAPSHOT_DATE changes every number the
 notebooks quote, and the zero curve file is copied byte for byte by
-FM_options (week 6), so both repositories must then change together.
+FM_options (Day 6), so both repositories must then change together.
 
 Run from the repository root:
 

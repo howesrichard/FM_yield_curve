@@ -252,7 +252,7 @@ def test_unquoted_bill_is_at_par():
 
 # ------------------------------------------------------------------ bonds
 
-def test_bond_prices_in_notebook_4():
+def test_bond_prices_in_notebook_3():
     def price_at(ytm):
         return Bond(face_value=100, maturity=3, coupon=0.045, frequency=2, ytm=ytm).price
 
@@ -314,7 +314,7 @@ def test_bond_rejects_other_bad_input():
         Bond(maturity=2, frequency=2.5)
 
 
-def test_bond_matches_week_1_bond_valuation():
+def test_bond_matches_day_1_bond_valuation():
     bond = Bond(1000, 10, 0.05, 1, ytm=0.06)
     assert bond.price == pytest.approx(926.3991, abs=1e-4)
 
@@ -584,7 +584,7 @@ def test_bond_set_frequency_rejects_what_the_constructor_rejects():
 
 # -------------------------------------------------------------- portfolios
 
-def make_notebook_4_portfolio():
+def make_notebook_3_portfolio():
     portfolio = Portfolio()
     portfolio.add_instrument(BankBill(face_value=100, days=90, ytm=0.0494))
     portfolio.add_instrument(BankBill(face_value=100, days=180, ytm=0.0522))
@@ -594,7 +594,7 @@ def make_notebook_4_portfolio():
 
 
 def test_portfolio_add_instrument_and_total_value():
-    portfolio = make_notebook_4_portfolio()
+    portfolio = make_notebook_3_portfolio()
     assert len(portfolio.get_bank_bills()) == 2
     assert len(portfolio.get_bonds()) == 2
     assert repr(portfolio) == "Portfolio(2 bank bills, 2 bonds)"
@@ -609,7 +609,7 @@ def test_portfolio_add_instrument_and_total_value():
 
 
 def test_portfolio_cash_flows_are_current_and_not_netted():
-    portfolio = make_notebook_4_portfolio()
+    portfolio = make_notebook_3_portfolio()
     assert len(portfolio.get_cash_flows()) == 16
     assert portfolio.get_maturities().count(0) == 4
     paid_today = sum(amount for maturity, amount in portfolio.get_cash_flows() if maturity == 0)

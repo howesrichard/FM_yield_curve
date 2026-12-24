@@ -1,31 +1,123 @@
-# FM_yield_curve: classes, bonds and a zero curve (week 3)
+# FM_yield_curve: classes, bonds and a zero curve (Day 3)
 
-Week 3 of the Financial Modelling course has two aims. The method is **object-oriented
+Day 3 of the Financial Modelling course, a six-day taught course for people who work or want to
+work in finance and are new to Python. The day has two aims. The method is **object-oriented
 programming**: you learn to write classes, starting from nothing. The product is a **zero
 curve** that you bootstrap from Reserve Bank of Australia yields and then use to value bank
-bills and bonds and to measure interest-rate risk. Along the way you learn the interest-rate
-arithmetic the curve needs, find a bond's yield from its price with `scipy.optimize.brentq`,
-and turn the week's `assert` checks into `pytest` tests.
+bills and bonds and to measure interest-rate risk. The day ends with an AI session in which you
+write a test before you ask an assistant for the code.
 
-## Where this fits
+## Before the day
 
-Week 3 of 6. Before: FM_equity_research. After: FM_momentum. The curve you build here is used
-again in week 6 (FM_options) to discount option payoffs.
+Day 3 of 6. Day 2 was FM_equity_research and Day 4 is FM_momentum.
 
-## Before you start
+- **Pre-work**: the FM_intro app, completed before Day 1.
+- **Day 1 (FM_intro)**: functions, lists and dictionaries, writing and importing a module, pandas
+  and Matplotlib basics, and the bond pricing function of its notebook 6.
+- **Day 2 (FM_equity_research)**: `assert`, `raise`, and how to specify a task for an AI assistant
+  and check the answer.
+- No knowledge of classes is assumed. They are taught from zero in notebook 2.
 
-You need weeks 1 and 2 (FM_intro and FM_equity_research): Python functions, lists and
-dictionaries, writing and importing a module, pandas and Matplotlib basics, and the bond
-pricing function from week 1 notebook 6. From week 2 this week uses `assert`, `raise` and the
-one class you copied there as a recipe (`ReportPDF`). No knowledge of classes is assumed: they
-are taught from zero in notebook 3.
+There is nothing to prepare for Day 3 itself.
+
+## What you will be able to do by the end of the day
+
+1. Say what basis a quoted rate is on, and move between a yield, a discount factor, a zero rate
+   and a forward rate.
+2. Write a small class (`__init__`, `self`, a method, `__repr__`, a `raise`) and a child class that
+   inherits from it, and read the course's `CashFlows`, `BankBill` and `Bond` classes.
+3. Find a yield from a price numerically with `scipy.optimize.brentq`, and confirm it by repricing.
+4. Bootstrap a zero curve from bills and bonds with `YieldCurve`, and check that it reprices every
+   input.
+5. Measure interest-rate risk by bumping the curve (DV01, duration), and write a `pytest` test
+   before the code it tests.
+
+## Run sheet
+
+Times are a guide, and the instructor may move them.
+
+| Time | Min | Activity | Notebook and section |
+|---|---|---|---|
+| 09:00 | 15 | Opening: quiz on Day 2, today's outcomes | |
+| 09:15 | 24 | Rates, the bank bill, discount factors | Notebook 1, sections 1 to 5 |
+| 09:39 | 5 | **Hands-on**: the yield of a bill | Notebook 1, exercise 1 |
+| 09:44 | 19 | Zero rates, forward rates, interpolation (ends with 2 minutes **hands-on**) | Notebook 1, sections 6 to 8 |
+| 10:03 | 27 | Your first class | Notebook 2, sections 1 to 4 |
+| 10:30 | 15 | *Break* | |
+| 10:45 | 9 | `__repr__`, and rejecting bad input | Notebook 2, sections 5 and 6 |
+| 10:54 | 21 | **Hands-on**: the `Holding` class | Notebook 2, exercises 1 to 3 |
+| 11:15 | 13 | The `CashFlows` class and the module | Notebook 2, sections 7 and 8 |
+| 11:28 | 25 | Inheritance; a bank bill (2 minutes **hands-on**) and a bond | Notebook 3, sections 1 to 3 |
+| 11:53 | 15 | Yield from price with `brentq` (5 minutes **hands-on**) | Notebook 3, section 4 |
+| 12:08 | 8 | Polymorphism; a portfolio | Notebook 3, sections 5 and 6 |
+| 12:16 | 3 | Time in hand | |
+| 12:19 | 11 | `ZeroCurve` and its six rules | Notebook 4, section 1 |
+| 12:30 | 60 | *Lunch* | |
+| 13:30 | 35 | **Lab**: a corporate bond class | Day 3 Lab 1 |
+| 14:05 | 13 | PV and NPV | Notebook 4, sections 2 and 3 |
+| 14:18 | 4 | **Hands-on**: value three payments | Notebook 4, exercise 1 |
+| 14:22 | 20 | Bootstrapping by hand, `YieldCurve`, checking the curve | Notebook 5, sections 1 to 5 |
+| 14:42 | 5 | **Hands-on**: bootstrap a curve yourself | Notebook 5, end of section 5 |
+| 14:47 | 9 | A curve from Reserve Bank data | Notebook 5, section 6 |
+| 14:56 | 4 | Time in hand | |
+| 15:00 | 15 | *Break* | |
+| 15:15 | 30 | DV01 (3 minutes **hands-on**), duration, Silicon Valley Bank | Notebook 6, sections 1 to 4 |
+| 15:45 | 60 | **AI session 2**: tests first, and context. You write a test before any code exists | [ai_session/](ai_session/AI_2_tests_first_and_context.ipynb) |
+| 16:45 | 15 | Wrap-up and exit ticket | |
+
+## Contents
+
+Every notebook has a **Part A, in class**, and a **Part B, going further**, for after class.
+Part A runs on its own, and nothing later in the day depends on a Part B. Exercises have
+collapsed solutions. The after-class times are estimates.
+
+| Notebook | In class (Part A) | Min | Going further (Part B) | Min |
+|---|---|---|---|---|
+| [1_rates_discount_factors_and_forwards.ipynb](1_rates_discount_factors_and_forwards.ipynb) | Simple interest and bank bills by days, continuous compounding, discount factors, zero and forward rates, interpolation | 48 | Converting between compounding bases, back-to-back periods, plots of the curve, saving the functions | 80 |
+| [2_classes_and_objects.ipynb](2_classes_and_objects.ipynb) | Classes from zero: `class`, `__init__`, `self`, methods, `__repr__`, rejecting bad input; the `CashFlows` class | 70 | Attributes or methods, `enumerate`, matching floats | 35 |
+| [3_inheritance_bills_and_bonds.ipynb](3_inheritance_bills_and_bonds.ipynb) | Inheritance and overriding, a bank bill, a bond, yield from price with `brentq`, polymorphism, a `Portfolio` | 48 | Three checks of the bond price, `set_price` inside the class, the module's version, simplifications | 55 |
+| [4_the_zero_curve_class.ipynb](4_the_zero_curve_class.ipynb) | `ZeroCurve` and its six rules, the PV and NPV of cash flows and instruments | 28 | Building a curve class, forward rates, plots, portfolios | 60 |
+| [5_bootstrapping_a_zero_curve.ipynb](5_bootstrapping_a_zero_curve.ipynb) | Bootstrapping by hand, `YieldCurve`, checking a curve, a curve from Reserve Bank of Australia data | 34 | A second bond by hand, limits of the method, par, zero and forward rates, the general bootstrap | 60 |
+| [6_duration_and_dv01.ipynb](6_duration_and_dv01.ipynb) | Bumping the curve, DV01, duration, Silicon Valley Bank | 30 | How good the duration rule of thumb is | 45 |
+| [ai_session/AI_2_tests_first_and_context.ipynb](ai_session/AI_2_tests_first_and_context.ipynb) | `pytest`, tests before code, context, a repository instruction file, a first look at an agent | 60 | Writing the function by hand, testing that an error is raised | 20 |
+
+[class_reference.md](class_reference.md) is a reference page, not a lesson: a diagram of the
+six classes, a table of what each class and function does, and the old and new names. Use it
+when you need to look something up.
+
+![Class diagram](images/class_diagram.png)
+
+## The lab
+
+**Day 3 Lab 1: a corporate bond class** (13:30, 35 minutes, in pairs). You write a child class of
+`Bond` for a bond whose yield is a reference bond's yield plus a credit spread. The labs are not in
+this repository. The instructor distributes the lab on the day; save it in this repository's top
+folder, beside the modules, so that its imports work.
+
+## The AI session
+
+**AI session 2: tests first, and context** (15:45, 60 minutes), in
+[ai_session/](ai_session/AI_2_tests_first_and_context.ipynb). You learn `pytest`, write a test for a
+function that does not exist yet, ask GitHub Copilot for it with and without the context it needs,
+and write an instruction file that tells an assistant this repository's conventions. The
+instructor then shows an agent doing the same task. The folder also holds an example instruction
+file, three sample answers and a finished test file, so the session can be done without Copilot.
+
+## Using AI assistants
+
+**Using AI assistants.** On Day 1 you were asked not to use AI coding assistants. From Day 2
+onward you may use them, for example GitHub Copilot or a chat assistant, on two conditions. You must
+understand your code and be able to explain any line of it when asked. And anything you submit must
+say how you used AI: which tool, for what, and how you checked the result. Never paste API keys,
+passwords or other people's personal information into an assistant. Today's AI session, at 15:45, is
+about writing the test before you ask and giving the assistant the context it needs.
 
 ## Getting started in a Codespace
 
 1. **Open this repository in a Codespace.** On the repository page click the green **Code**
    button, choose the **Codespaces** tab, then **Create codespace on main**. It takes a minute
    or two to start, and it installs the libraries in `requirements.txt` for you.
-2. **Open the first notebook**, `1_rates_and_compounding.ipynb`. When VS Code asks for a
+2. **Open the first notebook**, `1_rates_discount_factors_and_forwards.ipynb`. When VS Code asks for a
    kernel, choose **Python 3**.
 3. **If an import fails** with `ModuleNotFoundError`, open a terminal
    (menu **Terminal > New Terminal**), run the line below, then restart the kernel.
@@ -34,70 +126,43 @@ are taught from zero in notebook 3.
    pip install -r requirements.txt
    ```
 
-## Contents
-
-Work through the notebooks in number order. Each one ends with a **Your turn** section of five
-exercises with collapsed solutions.
-
-| Notebook | What you learn | Core | With optional |
-|---|---|---|---|
-| [1_rates_and_compounding.ipynb](1_rates_and_compounding.ipynb) | Simple interest and bank bills priced by days, compounding frequency, the effective annual rate, continuous compounding, converting between bases, discount and accumulation factors | 60 min | 75 min |
-| [2_zero_rates_forwards_and_interpolation.ipynb](2_zero_rates_forwards_and_interpolation.ipynb) | Zero rates, forward rates, interpolating a discount factor between two known points, first plots of a curve | 60 min | 75 min |
-| [3_classes_and_objects.ipynb](3_classes_and_objects.ipynb) | Classes from zero: `class`, `__init__`, `self`, attributes, methods, `__repr__`, rejecting bad input; builds the `CashFlows` class | 75 min | 90 min |
-| [4_inheritance_bills_and_bonds.ipynb](4_inheritance_bills_and_bonds.ipynb) | Inheritance and overriding, a bank bill class, a bond class, yield from price with `brentq`, polymorphism, a `Portfolio` | 90 min | 110 min |
-| [5_the_zero_curve_class.ipynb](5_the_zero_curve_class.ipynb) | The `ZeroCurve` class: nodes and rules, plotting, the PV and NPV of cash flows, instruments and portfolios | 75 min | 90 min |
-| [6_bootstrapping_a_zero_curve.ipynb](6_bootstrapping_a_zero_curve.ipynb) | Bootstrapping by hand, the `YieldCurve` class, a curve from Reserve Bank of Australia data, par, zero and forward rates, the simplifications made | 75 min | 100 min |
-| [7_duration_dv01_and_testing.ipynb](7_duration_dv01_and_testing.ipynb) | Bumping the curve, DV01 and duration, Silicon Valley Bank, from `assert` to `pytest`, using AI well | 60 min | 90 min |
-| **Total** | | **about 8 hours 15 minutes** | **about 10 hours 30 minutes** |
-
-The times are estimates. "Optional" material is there if you want more practice or more depth,
-and nothing later depends on it. It is always labelled: an optional section has "(optional)"
-at the end of its heading, an optional part of a section sits under a heading that starts
-"Optional:", and in every notebook exercises 4 and 5 are optional.
-
-[class_reference.md](class_reference.md) is a reference page, not a lesson: a diagram of the
-six classes, a table of what each class and function does, and the old and new names. Use it
-when you need to look something up.
-
-![Class diagram](images/class_diagram.png)
-
 ## Data
 
 The notebooks read three small files in [data/](data/):
 
 - `rba_yields_2026-12-16.csv`: seven yields published by the Reserve Bank of Australia for
   16 December 2026 (three bank bill rates and four government bond yields).
-- `bootstrap_inputs_2026-12-16.csv`: the two bills and nine bonds that notebook 6 bootstraps,
+- `bootstrap_inputs_2026-12-16.csv`: the two bills and nine bonds that notebook 5 bootstraps,
   derived from the first file.
-- `zero_curve_2026-12-16.csv`: the zero curve that comes out of the bootstrap. Notebook 7 loads
-  it, and week 6 uses a copy of it.
+- `zero_curve_2026-12-16.csv`: the zero curve that comes out of the bootstrap. Notebook 6 loads
+  it, and FM_options (Day 6) holds a copy of it.
 
 [data/README.md](data/README.md) gives the source, date, columns and caveats of each file.
-Every notebook runs from these files without a network connection. Notebook 6 also shows how
-to download the latest yields; that cell is switched off by default.
+Every notebook runs from these files without a network connection. Notebook 5, section G3,
+also shows how to download the latest yields; that cell is switched off by default.
 
 ## The modules, tests and tools
 
-Three modules hold the finished code. You write most of it yourself in the notebooks first,
-then import it from the module.
+Three modules hold the finished code. The notebooks build most of it
+step by step, then import it from the module.
 
-| Module | Contents | Written in |
+| Module | Contents | Taught in |
 |---|---|---|
-| [rate_tools.py](rate_tools.py) | Functions for bill prices, compounding conversions, discount factors and forward rates | notebooks 1 and 2 |
-| [instrument_classes.py](instrument_classes.py) | `CashFlows`, `BankBill`, `Bond`, `Portfolio` | notebooks 3 and 4 |
-| [curve_classes_and_functions.py](curve_classes_and_functions.py) | `exp_interp`, `ZeroCurve`, `YieldCurve`, `dv01`, `curve_duration`, `zero_curve_from_csv` | notebooks 2, 5, 6 and 7 |
+| [rate_tools.py](rate_tools.py) | Functions for bill prices, compounding conversions, discount factors and forward rates | notebook 1 |
+| [instrument_classes.py](instrument_classes.py) | `CashFlows`, `BankBill`, `Bond`, `Portfolio` | notebooks 2 and 3 |
+| [curve_classes_and_functions.py](curve_classes_and_functions.py) | `exp_interp`, `ZeroCurve`, `YieldCurve`, `dv01`, `curve_duration`, `zero_curve_from_csv` | notebooks 1, 4, 5 and 6 |
 
 **Tests.** The [tests/](tests/) folder holds `pytest` tests for the three modules and the data
-files. Notebook 7 explains them. Run them from the repository folder with:
+files. The AI session explains them. Run them from the repository folder with:
 
 ```bash
 python3 -m pytest
 ```
 
-**Tools.** The [tools/](tools/) folder is for the people who maintain the course: one script
-rebuilds the data files and one redraws the class diagram. You do not need to run either.
-
-**Labs.** The labs for this week are in the separate `FM_labs` repository, not here.
+**Tools.** The [tools/](tools/) folder is for the people who maintain the course. Two scripts
+rebuild the data files and redraw the class diagram, and two check the notebooks: that Part A runs
+without Part B, and that every pointer to a section or an exercise resolves. You do not need to run
+any of them.
 
 ### Conventions used in the code
 
@@ -109,7 +174,7 @@ rebuilds the data files and one redraws the class diagram. You do not need to ru
   a bank bill yield is a simple interest rate, `price = face_value / (1 + ytm * days / 365)`;
   a bond yield is compounded at the bond's coupon frequency;
   a zero rate on a curve is continuously compounded.
-- `coupon` is the annual coupon **rate** as a decimal, not a dollar amount. (Week 1's
+- `coupon` is the annual coupon **rate** as a decimal, not a dollar amount. (Day 1's
   `bond_valuation` took the coupon in dollars.)
 - An instrument remembers whether you quoted a yield or a price, and keeps that fixed when you
   change anything else.
@@ -119,8 +184,8 @@ rebuilds the data files and one redraws the class diagram. You do not need to ru
 
 ### Simplifications we are making
 
-A real bond pricer and a real curve builder handle each of these. None changes the ideas in
-this week.
+A real bond pricer and a real curve builder handle each of these. None changes the ideas of
+the day.
 
 1. Bank bills and government bonds are mixed in one curve, although they are different
    borrowers.
@@ -159,16 +224,6 @@ print(curve.get_discount_factor(1.5))
 
 The package holds the three modules only. It does not include the files in `data/`.
 
-## Using AI assistants
-
-**Using AI assistants.** In week 1 you were asked not to use AI coding assistants. From week 2
-onward you may use them, for example GitHub Copilot or a chat assistant, on two conditions. You must
-understand your code and be able to explain any line of it when asked. And anything you submit must
-say how you used AI: which tool, for what, and how you checked the result. Never paste API keys,
-passwords or other people's personal information into an assistant. Notebook 7 has a short section,
-"Using AI well", on how to specify a task, check the answer against a value you already know, and
-what to do when the answer is wrong.
-
 ## Getting help
 
 - **You edited a module and the notebook still runs the old code**: restart the kernel, then
@@ -180,13 +235,13 @@ what to do when the answer is wrong.
   beyond the last node, usually because a bond has a cash flow later than the curve ends.
 - **`ValueError: coupon is a rate written as a decimal`**: `Bond` takes `coupon=0.05`, not
   `coupon=5` or a dollar amount.
-- **An error you do not understand**: read the last line of the traceback first (week 1,
+- **An error you do not understand**: read the last line of the traceback first (Day 1,
   notebook 1).
-- Otherwise ask in the course forum or at the next session.
+- Otherwise ask the instructor, or the person next to you.
 
 ## Glossary additions
 
-Terms new this week. "Library", "module" and "package" keep their week 1 meanings: the three
+Terms new today. "Library", "module" and "package" keep their Day 1 meanings: the three
 `.py` files here are modules, and the thing another repository installs with pip is a package.
 
 | Term | Meaning in this course |
@@ -213,13 +268,43 @@ Terms new this week. "Library", "module" and "package" keep their week 1 meaning
 | **yield curve** | In the market, usually yields of bonds against maturity. The class `YieldCurve` in this repository holds a zero curve bootstrapped from such yields. |
 | **term structure** | How interest rates differ by maturity. |
 | **bootstrapping** | Building a zero curve one maturity at a time from instrument prices, shortest first. |
-| **interpolation** | Estimating a value between two nodes. This week: log-linear in the discount factor, which holds the forward rate constant between nodes. |
+| **interpolation** | Estimating a value between two nodes. Today: log-linear in the discount factor, which holds the forward rate constant between nodes. |
 | **PV / NPV** | Present value of the cash flows received; that value minus the price paid. |
 | **basis point** | One hundredth of one per cent: 0.0001. |
 | **DV01** | The dollar fall in value for a one basis point rise in rates. |
 | **duration** | The percentage fall in value for a one percentage point rise in rates, in years. |
 | **root finding** | Finding the input at which a function equals zero, here with `scipy.optimize.brentq`. |
 | **test** | A function containing `assert` statements that `pytest` runs to check code against known answers. |
+| **context** (of an assistant) | What the assistant has been given to work from: your words, attached files, an instruction file. |
+| **repository instruction file** | A text file of a repository's conventions that an AI assistant is given with every question. |
+| **agent** | A language model with tools (reading and editing files, running commands), working in a loop until it judges the task done. |
+
+## Renamed in the six-day refit
+
+In December 2026 the repository was refitted from self-study to one taught day. Two notebooks were
+merged, the rest were renumbered, and each was split into Part A and Part B. Use this table to
+follow an older reference.
+
+| Old file | New file | Old section: new section |
+|---|---|---|
+| `1_rates_and_compounding.ipynb` | `1_rates_discount_factors_and_forwards.ipynb` | 1: 1; 2: 2; 3: G1; 4: 3; 5: G2 (its table of three conventions is now 4); 6: 5; 7: G7 |
+| `2_zero_rates_forwards_and_interpolation.ipynb` | merged into the file above | 1: 6; 2: G3; 3: 7 and G4; 4: 8; 5: G5; 6: G6 |
+| `3_classes_and_objects.ipynb` | `2_classes_and_objects.ipynb` | 1 to 6: unchanged; 7: G1; 8 and 9: 7 and G2; 10: 8 |
+| `4_inheritance_bills_and_bonds.ipynb` | `3_inheritance_bills_and_bonds.ipynb` | 1 to 6: unchanged, except that the three price checks are G1 (the Day 1 check stays in section 3) and `set_price` inside the class is G2; 7: G3; 8: G4 |
+| `5_the_zero_curve_class.ipynb` | `4_the_zero_curve_class.ipynb` | 1: G1; 2: 1 and G2; 3: G3; 4: 2; 5: 3; 6: G4; 7: G5 |
+| `6_bootstrapping_a_zero_curve.ipynb` | `5_bootstrapping_a_zero_curve.ipynb` | 1 to 3: unchanged; 4: G1; 5: 4; 6: 5; 7: G2; 8: 6 and G3; 9: G4; 10: G5; 11: G6 |
+| `7_duration_dv01_and_testing.ipynb` | `6_duration_and_dv01.ipynb` | 1 to 3: unchanged; 4: G1; 5: 4; 6, 7 and exercise 5: `ai_session/AI_2_tests_first_and_context.ipynb` |
+
+Exercise numbers changed in two notebooks, where the exercise done in class is now exercise 1. All
+other exercises kept their numbers.
+
+| Old exercises | New exercises |
+|---|---|
+| `1_rates_and_compounding.ipynb`: 1, 2, 3, 4, 5 | notebook 1: 2, 1, 3, 4, 5 |
+| `2_zero_rates_forwards_and_interpolation.ipynb`: 1 to 5 | notebook 1: 6 to 10, in the same order |
+| `5_the_zero_curve_class.ipynb`: 1, 2 | notebook 4: 2, 1 |
+
+The modules, their public names and the data files kept their names.
 
 ## Licence
 

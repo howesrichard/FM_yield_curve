@@ -19,7 +19,7 @@ DATA_FOLDER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 
 
 def make_teaching_curve():
-    """The illustrative curve used in notebooks 2 and 5."""
+    """The illustrative curve used in notebooks 1 and 4."""
     curve = ZeroCurve()
     for maturity, zero_rate in zip([0.5, 1, 2, 3, 5], [0.040, 0.042, 0.045, 0.047, 0.050]):
         curve.add_zero_rate(maturity, zero_rate)
@@ -49,7 +49,7 @@ def make_demo_instruments():
 
 
 def make_bootstrap_portfolio(bills_first=True):
-    """Two bills and two bonds (exercise 2 of notebook 6)."""
+    """Two bills and two bonds (exercise 2 of notebook 5)."""
     bill_1 = Bank_bill(face_value=100, maturity=0.25, ytm=0.05)
     bill_2 = Bank_bill(face_value=100, maturity=0.5, ytm=0.06)
     bond_1 = Bond(face_value=100, maturity=1, coupon=0.06, frequency=2, ytm=0.07)
@@ -375,7 +375,7 @@ def test_pv_minus_price_is_npv():
         assert curve.pv(instrument) - instrument.price == pytest.approx(curve.npv(instrument))
 
 
-def test_notebook_5_portfolio():
+def test_notebook_4_portfolio():
     curve = make_teaching_curve()
     portfolio = Portfolio()
     portfolio.add_instrument(BankBill(face_value=100, maturity=0.25, ytm=0.041))
@@ -607,7 +607,7 @@ def test_bootstrap_builds_cash_flows_without_set_cash_flows():
     assert repr(curve) == "YieldCurve(4 nodes, last at 1.5 years)"
 
 
-def test_bootstrap_names_the_gap_in_notebook_6():
+def test_bootstrap_names_the_gap_in_notebook_5():
     portfolio = Portfolio()
     portfolio.add_instrument(BankBill(100, maturity=0.25, ytm=0.040))
     portfolio.add_instrument(BankBill(100, maturity=0.5, ytm=0.042))

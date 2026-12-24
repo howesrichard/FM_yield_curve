@@ -1,6 +1,6 @@
 """Cash flows, bank bills, bonds and portfolios.
 
-The classes in this module are built step by step in notebooks 3 and 4 of
+The classes in this module are built step by step in notebooks 2 and 3 of
 FM_yield_curve. Import them from a notebook in the same folder with:
 
     from instrument_classes import CashFlows, BankBill, Bond, Portfolio

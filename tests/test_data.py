@@ -11,7 +11,7 @@ from instrument_classes import BankBill, Bond, Portfolio
 
 DATA_FOLDER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
-# FM_options (week 6) holds a byte-for-byte copy of the zero curve file. If
+# FM_options (Day 6) holds a byte-for-byte copy of the zero curve file. If
 # this value ever changes, both repositories must change together.
 ZERO_CURVE_SHA256 = "5d838994ce043eefdcf17b1209602e26b96ff0957e8126208a030e31e33592d0"
 
@@ -23,7 +23,7 @@ def read_rows(file_name):
 
 
 def build_input_portfolio():
-    """Turn data/bootstrap_inputs_2026-12-16.csv into a Portfolio, as notebook 6 does."""
+    """Turn data/bootstrap_inputs_2026-12-16.csv into a Portfolio, as notebook 5 does."""
     portfolio = Portfolio()
     for row in read_rows("bootstrap_inputs_2026-12-16.csv"):
         maturity = float(row["maturity_years"])
@@ -68,7 +68,7 @@ def test_par_bonds_in_the_inputs_are_priced_at_face_value():
         assert bond.coupon == bond.ytm
 
 
-def test_zero_curve_file_is_the_one_week_6_copied():
+def test_zero_curve_file_is_the_one_day_6_copied():
     with open(os.path.join(DATA_FOLDER, "zero_curve_2026-12-16.csv"), "rb") as file:
         digest = hashlib.sha256(file.read()).hexdigest()
     assert digest == ZERO_CURVE_SHA256

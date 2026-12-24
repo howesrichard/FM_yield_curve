@@ -1,7 +1,7 @@
 """Zero curves: the exp_interp function, ZeroCurve, the bootstrapped YieldCurve,
 and functions that measure interest-rate risk on a curve.
 
-The classes in this module are taught in notebooks 5 to 7 of FM_yield_curve.
+The classes in this module are taught in notebooks 4 to 6 of FM_yield_curve.
 Import them from a notebook in the same folder with:
 
     from curve_classes_and_functions import ZeroCurve, YieldCurve, exp_interp

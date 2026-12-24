@@ -1,4 +1,4 @@
-"""Interest-rate arithmetic written in notebooks 1 and 2 of FM_yield_curve.
+"""Interest-rate arithmetic written in notebook 1 of FM_yield_curve.
 
 Every function takes rates as decimals per year (0.05 is 5%) and time in
 years, except the two bank bill functions, which take a number of days.
@@ -7,7 +7,7 @@ Three compounding bases appear in this module:
 
 - simple interest on an actual/365 basis (Australian bank bills);
 - compounding a whole number of times a year (bonds, term deposits);
-- continuous compounding (the zero rates on this week's curve).
+- continuous compounding (the zero rates on today's curve).
 
 Import it from a notebook in the same folder with:
 

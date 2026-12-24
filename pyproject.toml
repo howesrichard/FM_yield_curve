@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fm-yield-curve"
 version = "1.0.0"
-description = "Teaching classes for bank bills, bonds, zero curves and a zero curve bootstrap (Financial Modelling course, week 3)"
+description = "Teaching classes for bank bills, bonds, zero curves and a zero curve bootstrap (Financial Modelling course, Day 3)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
