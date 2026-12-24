@@ -1,14 +1,14 @@
 # Content review: FM_yield_curve
 
-Reviewed 23 December 2026. Content reviewed is `main` as it stood before the review, called "the pre-review version" below. The findings were then acted on, and the status section directly below says what was done about each one. The findings themselves are kept as written, so that the record of what was wrong survives.
+Reviewed 23 December 2026. Content reviewed is `main` as it stood before the review, called "the pre-review version" below. The findings were then acted on, and the status section directly below says what was done about each one. The findings themselves are kept as written, apart from small edits to wording that no longer applied, so that the record of what was wrong survives.
 
 ## Status after the rewrite (24 December 2026)
 
-Every finding below was acted on. The work was done in three steps: a first pass of error fixes (commit `1c65943`); a rebuild of the whole repository (seven new notebooks, a third module `rate_tools.py`, `class_reference.md`, a data folder and a test suite); and a refit from self-study to one taught day, which merged the two rates notebooks, split every notebook into Part A (in class) and Part B (after class), and moved testing and AI use into an AI session. The table says what was done about each finding and where it is now; the finding text further down is kept as written, so its file names and cell numbers refer to the old files, most of which no longer exist.
+Every finding below was acted on. The work was done in three steps: a first pass of error fixes (commit `1c65943`); a rebuild of the whole repository (seven new notebooks, a third module `rate_tools.py`, `class_reference.md`, a data folder and a test suite); and a refit from self-study to one taught day, which merged the two rates notebooks, split every notebook into Part A (in class) and Part B (after class), and moved testing and AI use into an AI session. The table says what was done about each finding and where it is now; the finding text further down is kept, so its file names and cell numbers refer to the old files, most of which no longer exist.
 
 Short names in this table: NB1 to NB6 are the notebooks (`1_rates_discount_factors_and_forwards`, `2_classes_and_objects`, `3_inheritance_bills_and_bonds`, `4_the_zero_curve_class`, `5_bootstrapping_a_zero_curve`, `6_duration_and_dv01`) and AI2 is `ai_session/AI_2_tests_first_and_context`; "s" is a section of Part A, "G" a section of Part B, and "ex" an exercise. "Done differently" means part of the finding was left as it was on purpose, and the row says which part and why.
 
-Of the 96 findings, 88 are done, 8 are done differently and none is not done. No finding is waiting for the course owner; two of the fourteen decisions (7 and 8) are recorded privately.
+Of the 96 findings, 88 are done, 8 are done differently and none is not done. Two of the fourteen decisions (7 and 8) do not apply to this version.
 
 | ID | Status | What was done |
 |---|---|---|
@@ -30,13 +30,13 @@ Of the 96 findings, 88 are done, 8 are done differently and none is not done. No
 | E16 | Done | `Bond.set_price` finds the yield with `scipy.optimize.brentq` (taught in NB3 s4, written into the class in NB3 G2), so both classes price from a yield and find a yield from a price. |
 | E17 | Done | Constructors price the instrument, every setter rebuilds the cash flows, and an instrument remembers whether its yield or its price was quoted (NB3 s2; the remembering is NB3 G3). |
 | E18 | Done | `Bond.set_ytm` prices as a sum of discounted cash flows, so a zero yield needs no special case (a test pins 113.50). |
-| E19 | Done | NB1 s5 carries the corrected reciprocal note (1 / 0.96 = 1.041667). |
+| E19 | Done | NB1 G8 carries the corrected reciprocal note (1 / 0.96 = 1.041667). |
 | E20 | Done | `ZeroCurve.pv` added beside `npv`; NB4 s3 defines present value and net present value and interprets the sign. |
 | E21 | Done | Diagram redrawn: solid arrows from child to parent for inheritance, labelled dashed arrows for the other relationships. |
-| E22 | Done | NB1 s8 says what log-linear interpolation does give (constant forward rates between nodes). NB1 G5 and NB5 s6 add that the forward rate jumps at the nodes. The forward staircase is plotted in NB1 G5, NB4 G3 and NB5. |
+| E22 | Done | NB1 s8 says what log-linear interpolation does give (constant forward rates between nodes). NB1 G5 and NB5 G4 add that the forward rate jumps at the nodes. The forward staircase is plotted in NB1 G5, NB4 G3 and NB5 G4. |
 | E23 | Done | Wording is "the discount factor at time 0 is 1"; `get_zero_rate(0)` returns the first node's rate (NB1 G6, NB4 s1). |
 | G1 | Done | NB2 s1 to s4 build up to a class in steps: objects already used, a three-attribute class, two instances, then `self`. |
-| G2 | Done | `zip` is taught in NB1 s6, `enumerate` in NB2 G2, `isinstance` and `type(x).__name__` in NB3 s5. |
+| G2 | Done | `zip` is taught in NB1 s6, `enumerate` in NB2 G2, `isinstance` in NB3 s5 and s6, and `type(x).__name__` in NB3 G6. |
 | G3 | Done | NB3 s1 shows the `AttributeError` that follows from leaving out `super().__init__()`. |
 | G4 | Done | `__repr__` is taught in NB2 s5 and every module class has one. |
 | G5 | Done | Overriding is taught in NB3 s2 with `set_cash_flows`, and practised in NB3 ex 1 and in Day 3 Lab 1. |
@@ -119,8 +119,8 @@ The fourteen questions under "Decisions needed" were settled as follows.
 | 4 | Done | Option (a): a committed image, corrected. |
 | 5 | Done differently | Old names stay and keep working; PEP 8 names are added beside them and used in the notebooks. |
 | 6 | Done | The portfolio keeps a plain list; netting is an optional exercise. |
-| 7 | Private | An owner decision about repository history is recorded privately. |
-| 8 | Private | An owner decision about repository history is recorded privately. |
+| 7 | Not applicable | Does not apply to this version. |
+| 8 | Not applicable | Does not apply to this version. |
 | 9 | Done | Real Reserve Bank of Australia yields, committed with their date and source. |
 | 10 | Done | Tests added, and taught in AI2. |
 | 11 | Done | This is Day 3 of six. It assumes Days 1 and 2 and teaches classes from nothing. |
@@ -130,7 +130,7 @@ The fourteen questions under "Decisions needed" were settled as follows.
 
 ### Changes that older code will notice
 
-`FM_labs` uses this repository's modules. For the delivery plan (24 December 2026) the three lab solutions were run against the rebuilt modules and ran without an error. Every name that could be imported before can still be imported (including `np` from `curve_classes_and_functions`), and so do notebooks written for the old modules. The behaviour below is different from the modules in the pre-review version, in each case because the old behaviour was one of the errors above.
+`FM_labs` uses this repository's modules. For the delivery plan (24 December 2026) the three lab solutions were run against the rebuilt modules and ran without an error. Every name that could be imported before can still be imported (including `np` from `curve_classes_and_functions`), and notebooks written for the old modules still run. The behaviour below is different from the modules in the pre-review version, in each case because the old behaviour was one of the errors above.
 
 1. Constructors price: `Bank_bill(ytm=0.05).price` is 98.7654, not 100, and `Bank_bill(price=98)` has a yield (E17).
 2. After a yield has been quoted, changing the maturity, face value, coupon or frequency reprices at that yield. After a price has been quoted, the price is kept and the yield is recalculated (E17).
@@ -149,9 +149,8 @@ The fourteen questions under "Decisions needed" were settled as follows.
 - **G12, market detail left out on purpose**: accrued interest, clean and dirty prices, the Australian Government bond pricing formula, business-day adjustment, and separate curves for bank and government paper. Each is named in the simplification boxes.
 - **G14, exact matching**: `CashFlows.get_cash_flow` still matches a maturity exactly. The behaviour is taught as a caution.
 - **P10, P13, P18, X1, X2, X3, older names and defaults**: getters and setters, the default `frequency=4`, the class name `YieldCurve`, the module file names, `class Bank_bill`, and `get_AtMat` with `AtMats` all stay, because the labs and older code use them. The preferred names are added beside them.
-- **Decisions 7 and 8**: An owner decision about repository history is recorded privately.
-- **Redistribution of the Reserve Bank of Australia data** in `data/`: the source and retrieval date are recorded in `data/README.md`. Owner to confirm the terms of use.
-- **The tag `v1.0.0`**, which the README's install line needs, has not been created. Owner to confirm.
+- **Redistribution of the Reserve Bank of Australia data** in `data/`: the source and retrieval date are recorded in `data/README.md`, with the provider's terms to check before redistributing.
+- **The tag `v1.0.0`**, which the README's install line needs, is created when this version is released.
 - **`FM_labs`**: the three Day 3 labs have been revised to the newer style (constructors with arguments, no `set_cash_flows()` calls) and run on these modules.
 - **The ASX guide's second worked value.** The guide prints $24,665,495.33 for a $25,000,000 bill at 5.50% for 90 days. Its own formula gives $24,665,495.3372, which rounds to $24,665,495.34, so that figure is not used as a check. The value that is used, $987,821.38, agrees to the cent.
 
@@ -163,15 +162,14 @@ The rebuild (before the refit):
 - Each of the seven notebooks then in the repository was executed from a fresh kernel with `jupyter nbconvert --execute` and no `--allow-errors`, and every collapsed solution was executed on a copy.
 - Two rounds of independent verification recomputed the printed numbers without importing the repository's modules, compared the data files with the Reserve Bank of Australia tables they were built from, and checked the Silicon Valley Bank figures (now NB6 s4) against the two Federal Reserve pages cited there.
 
-The refit to a taught day:
+The refit from self-study to one of six taught days, with two rounds of independent verification. Locations are in the final notebooks:
 
-- `python -m pytest`: 119 tests pass. The modules, tests, tools and sample files are clean under `pycodestyle --max-line-length=100` and `pyflakes`.
-- NB1 to NB6 and AI2 were each executed from a fresh kernel, top to bottom, and again as a copy cut off at the Part B heading, so that Part A is known to run alone. No `--allow-errors` was used; the only errors are in cells tagged `raises-exception`, and the failing `pytest` reports in AI2 are deliberate.
-- The collapsed solutions of NB6 and AI2 were executed on copies. The three sample answers in `ai_session/samples/` were run against the session's tests: one passes three, one fails two, one fails three, as the text says.
-- NB6 and AI2 were executed in a copy at `/workspaces/FM_yield_curve`, the path in a Codespace, so their stored outputs show no other folder and were not edited.
-- `pip install` of the repository was repeated in a clean environment.
-- After an independent verification of the refit, a fix round moved some class time, added short hands-on steps, and added `tools/check_in_class_path.py` and `tools/check_pointers.py`. The checks above were run again.
-- Not checked: a real Codespace, GitHub Copilot itself, Python versions other than 3.13, and the timings with a class.
+- **The refit.** The seven self-study notebooks became six, each split into Part A (in class) and Part B (after class), and testing and AI use moved to the AI session. The three sample answers in `ai_session/samples/` were run against the session's tests: one passes three, one fails two, one fails three, as notebook AI2, Part A, section 6 says. `pip install` of the repository was repeated in a clean environment.
+- **Verification round 1** (by a reviewer who wrote none of the material). Every notebook was executed whole and as Part A alone, every cell was compared with the version before the refit, and the timetable was estimated slot by slot. It found no lost or wrong finance content. A fix round then moved notebook 4, Part A, section 1 to before lunch; added short hands-on steps in notebook 1 (Part A, section 8), notebook 3 (Part A, sections 2 and 4), notebook 5 (Part A, section 5) and notebook 6 (Part A, section 2); had participants write a test themselves in AI2 (Part A, section 2); corrected pointers and wording; and added `tools/check_in_class_path.py` and `tools/check_pointers.py`.
+- **Verification round 2** (independent again). It confirmed those fixes; executed every notebook whole and as Part A alone, and every collapsed solution; and recomputed the values of the new hands-on steps without the course classes. It found no regression, and one thing to improve: the day had 7 minutes in hand.
+- **After round 2.** Nine passages moved, unchanged apart from headings and linking sentences, from Part A to Part B, which gives the day 28 minutes in hand: the chart of the approach to continuous compounding (now notebook 1, Part B, G1); the reciprocal slip and the charts of the two factors (notebook 1, Part B, G8); the rejected cash flow (notebook 2, Part B, G2); the check of `brentq` against a formula (notebook 3, Part B, G5); the polymorphism examples (notebook 3, Part B, G6); the forward chart and "Reading the curve" (notebook 5, Part B, G4); and the check and chart of the parallel shift, "DV01 adds up" and the balance-sheet illustration (notebook 6, Part B, G2, G3 and G4). The smaller points of round 2 were fixed at the same time. This last step was checked by its editor and not by a third independent round.
+- **Checks repeated on the final version.** `python -m pytest`: 119 tests pass. The six notebooks and AI2 were executed from a fresh kernel, whole and as copies cut off at the Part B heading, with no `--allow-errors`; the only errors are in cells tagged `raises-exception`, and the failing `pytest` reports in AI2 are deliberate. AI2 was executed in a copy at `/workspaces/FM_yield_curve`, the path in a Codespace. Every pointer to a section, an exercise or a file resolves. A comparison of the cells before and after the moves found none missing.
+- **Not checked**: a real Codespace, GitHub Copilot itself, Python versions other than 3.13, and the timings with a class.
 
 ---
 
@@ -238,7 +236,7 @@ Every markdown cell, code cell and stored output of the eight notebooks and both
 
 - Plots (TVM1 cell 5, TVM2 cell 8, TVM3 cell 6, TVM4 cell 10, OV cell 11): the generating code was read and checked, but the stored images were not rendered and inspected by the finance reviewer. (The content review rendered them in Run B and found no errors, but did not check them against the mathematics.)
 - The finance reviewer did not re-execute the notebooks end to end; that was done in the content review (Run B above).
-- Files outside this repository: the labs in `FM_labs`, and the tutorial and `object_oriented_programming/` notebooks that the README names but that no longer exist on `main`.
+- Files outside this repository: the labs in `FM_labs`, and the tutorial and `object_oriented_programming/` notebooks that the README names but that do not exist.
 
 ### Merge check
 
@@ -312,7 +310,7 @@ The repository is small (three main notebooks, four short time-value-of-money no
 It is not yet in a state a student could work through alone, for six reasons.
 
 1. **Setup is broken.** `requirements.txt` cannot be installed at all, and it omits matplotlib (needed by all four TVM notebooks) and graphviz (needed by OV, plus a system binary). The README's getting-started section is a local clone plus `jupyter notebook`, not Codespaces.
-2. **The README describes a different repository.** Seven of its notebook links point to files that were deleted or renamed in January 2026, and it omits the three notebooks that are now the main content. Its "recommended learning path" cannot be followed.
+2. **The README describes a different repository.** Seven of its notebook links point to files that do not exist, and it omits the three notebooks that are now the main content. Its "recommended learning path" cannot be followed.
 3. **Every valuation printed in NB1 after cell 12 is wrong.** The demonstration curve has no time-0 point and the interpolation silently wraps around, giving a discount factor above 1 for cash today. The portfolio NPV is also wrong through a second, independent bug (repeated dates), printing -3,199.38 where the correct value is about 38.51 (13.91 if only the second bug is fixed; see the table above). One line values the wrong bond. The notebook then tells students the results are "correct".
 4. **The curve and bootstrap code fails, sometimes silently, outside a very narrow set of inputs.** Nodes added out of order give wrong interpolated values with no error; a semi-annual curve past one year cannot be built at all; the course's own NB1 portfolio cannot be bootstrapped because it is assembled in descending maturity order.
 5. **There is no practice.** No objectives, no predict-the-output prompts, no exercises and no recap in any notebook. The one tutorial (Forward Bank Bill) and the labs were moved to `FM_labs`; the README still points to the tutorial.
@@ -335,7 +333,7 @@ Ordered roughly by how badly they block or mislead a student. "Checked" says how
 | E3 | NB1 cell 18: `print("The PV of the portfolio is : " + str(zc.npv(my_portfolio)))`, stored output `-3199.380819599886`; `ZeroCurve.npv`; `CashFlows.get_cash_flow`; `Portfolio.set_cash_flows` | `Portfolio.set_cash_flows` appends every instrument's cash flows without netting, so dates repeat (time 0 appears four times). `npv` loops over `get_maturities()` and calls `get_cash_flow(maturity)`, which returns the amount at the **first** matching date every time. The four time-0 outflows are each valued as -1076.52, and so on. Minimal reproduction: `cf.add_cash_flow(1, 100); cf.add_cash_flow(1, 50)` on a curve with a 5% one-year rate gives `npv` = 190.2459 (= 200 x e^-0.05); correct is 142.6844 (= 150 x e^-0.05). For the NB1 portfolio: 13.911 with this bug alone fixed, **38.507** with E2 fixed as well (full table in "The NB1 portfolio NPV"). The same bug breaks the natural check on a bootstrapped curve: for the NB2 portfolio each instrument reprices to 0.0 individually, but `yc2.npv(yc_portfolio)` returns -8.561 instead of 0. | The headline number of the notebook is wrong by a factor of more than 80, with the wrong sign. Any portfolio valuation is wrong, since a portfolio always has repeated dates (at least time 0). | Iterate over pairs: `for maturity, amount in cash_flows.get_cash_flows(): npv += amount * self.get_discount_factor(maturity)`. Separately decide whether `Portfolio` should net flows by date (Decision 6). NPV is additive: add an assertion in the notebook, and a test, that `npv(portfolio)` equals the sum of `npv(instrument)`. | Ran (both reviews; merge) |
 | E4 | NB1 cell 18: `print("The PV of my_bond_2 is : " + str(zc.npv(my_bond)))` | Values `my_bond` (the 1-year 5% bond), not `my_bond_2`. Stored output `1.583902529149313` is identical to cell 16's. The value for `my_bond_2` is 11.131 on the curve as it stands and 31.124 once E2 is fixed. | A wrong number under a specific label; an attentive student sees the same figure twice and cannot tell why. | `zc.npv(my_bond_2)`. | Ran (both reviews; merge) |
 | E5 | NB1 cell 19: "The same method call (`zc.npv(object)`) produces correct results whether we're valuing a simple cash flow stream or a complex portfolio of bonds and bills." | False given E2 and E3. | Tells students to trust output that is wrong. | Fix E2 and E3, then keep the sentence and back it with a check (sum of parts). | Ran |
-| E6 | `README.md` "Educational Notebooks", "Recommended Learning Path" | Seven links point to files that do not exist on `main`: `object_oriented_programming/0_beginners_intro_to_OOP.ipynb`, `object_oriented_programming/1_overview_of_FM_yield_curve_objects.ipynb`, `object_oriented_programming/2_OOP_Concepts_wrt_FM_yield_curve.ipynb`, `1_zero_curve_working.ipynb`, `2_instruments_working.ipynb`, `3_yield_curve_working.ipynb`, `tutorial/yield_curve_tutorial.ipynb`. The folders `object_oriented_programming/` and `tutorial/` do not exist. The README does **not** list the notebooks that do exist: `0_OOP_intro_financial_instruments.ipynb`, `1_adding_a_zero_curve.ipynb`, `2_curve_enhancement_bootstrap.ipynb`, `OVERVIEW_OF_CLASSES.ipynb`. Only the four `time_value_of_money/` links, the two `.py` links and `LICENSE` resolve. | The README is the map of the week and seven of eleven notebook links are dead. The learning path cannot be followed. | Rewrite the README to the FM_intro standard (P1). | Ran (path test) |
+| E6 | `README.md` "Educational Notebooks", "Recommended Learning Path" | Seven links point to files that do not exist: `object_oriented_programming/0_beginners_intro_to_OOP.ipynb`, `object_oriented_programming/1_overview_of_FM_yield_curve_objects.ipynb`, `object_oriented_programming/2_OOP_Concepts_wrt_FM_yield_curve.ipynb`, `1_zero_curve_working.ipynb`, `2_instruments_working.ipynb`, `3_yield_curve_working.ipynb`, `tutorial/yield_curve_tutorial.ipynb`. The folders `object_oriented_programming/` and `tutorial/` do not exist. The README does **not** list the notebooks that do exist: `0_OOP_intro_financial_instruments.ipynb`, `1_adding_a_zero_curve.ipynb`, `2_curve_enhancement_bootstrap.ipynb`, `OVERVIEW_OF_CLASSES.ipynb`. Only the four `time_value_of_money/` links, the two `.py` links and `LICENSE` resolve. | The README is the map of the week and seven of eleven notebook links are dead. The learning path cannot be followed. | Rewrite the README to the FM_intro standard (P1). | Ran (path test) |
 | E7 | OV cell 10: "This flow is demonstrated in the repository's Jupyter notebooks, particularly in `3_yield_curve_working.ipynb`." | The file does not exist; the content is now NB2. | Dead reference. | Point to `2_curve_enhancement_bootstrap.ipynb` (or its new name, X1). | Ran (path test) |
 | E8 | OV cell 11: `from graphviz import Digraph` ... `dot.render(diagram_path_write, format="png", cleanup=True)` | Needs the `graphviz` Python package (not in requirements) **and** the Graphviz system binary (`dot`), which is not in a default Codespace and cannot be pip-installed. Fails with `ModuleNotFoundError`, then after `pip install graphviz` with `ExecutableNotFound: failed to execute PosixPath('dot')`. `apt-get install -y graphviz` also failed until `apt-get update` was run. | The only code cell in the notebook fails for every student. The effort to fix it (sudo, apt) is out of proportion to a six-node diagram. | Recommended: delete the code cell and embed a committed image (`assets/class_diagram.png`), or draw the six boxes with matplotlib, which is already needed. If graphviz is kept: add it to requirements and add a `.devcontainer/devcontainer.json` that installs the binary. See Decision 4. | Ran |
 | E9 | OV cell 11: `diagram_path_write = "class_diagram"`; `.gitignore` | Running the cell writes `class_diagram.png` into the repository root. It is not gitignored, so it appears in the student's `git status` as an untracked file (confirmed after the run). | Clutters the student's working tree; invites an accidental commit. FM_intro adopted a gitignored `output/` folder for this. | Write to `output/` and gitignore it, or remove the cell (E8). | Ran |
@@ -480,10 +478,6 @@ From the content review:
 
 ---
 
-## Repository history
-
-An owner decision about repository history is recorded privately.
-
 ## Decisions needed
 
 1. **What is this week for: OOP, yield curves, or both?** The README frames it as an OOP repository; the name, NB1, NB2 and the TVM folder are fixed income. Options: (a) both, stated plainly, with OOP as the method and a working bootstrapped curve as the product; (b) OOP first, finance light; (c) yield curves first, with classes supplied instead of taught. **Recommendation: (a).** It needs NB0 split into two sittings (P4) and a real finance payoff at the end (G8, G10, G17, G19). This choice sets the README, the objectives and the time budget.
@@ -492,8 +486,8 @@ An owner decision about repository history is recorded privately.
 4. **Graphviz in OV.** Options: (a) delete the code cell and embed a committed image; (b) redraw with matplotlib; (c) keep graphviz and add a devcontainer that installs the binary. **Recommendation: (a)**, with the diagram corrected (E21). It removes a system dependency for a static picture.
 5. **Renames and API changes** (`Bank_bill` to `BankBill`, `AtMat` to `accumulation_factor` or similar, `YieldCurve` to `BootstrappedCurve`, module names, getters and setters to attributes or properties, pricing in `__init__`). These improve the code as a model but break `FM_labs` and any student code from earlier cohorts. Options: (a) rename everything now and update `FM_labs` in the same pass; (b) rename the PEP 8 violations only (`Bank_bill`, `AtMats`/`get_AtMat`) and keep the rest; (c) keep all names and add a note. **Recommendation: (a) if `FM_labs` can be updated together, otherwise (b).** The behavioural fixes (E2, E3, E12, E13, E14, E17, E18, E23) should be made in every case.
 6. **How should a portfolio hold cash flows?** Netted by date (one amount per maturity) or as a plain list of all flows? Either works once `npv` is fixed (E3). **Recommendation: keep the list** (simplest), fix `npv` to iterate over pairs, and show netting as an exercise.
-7. **Repository history.** An owner decision about repository history is recorded privately.
-8. **Repository history.** An owner decision about repository history is recorded privately.
+7. Not applicable to this version.
+8. Not applicable to this version.
 9. **Data.** Should the week use real Australian yields (a committed CSV with a date, for example ACGB and BBSW levels) or stay with illustrative round numbers? **Recommendation:** a small committed CSV of real or realistic yields, labelled, used in NB2 and one exercise; round numbers for the first worked example.
 10. **Tests.** Add a small `tests/` folder and a short section on testing a class (keeps `pytest` in requirements and would have caught E2 to E4), or drop pytest? **Recommendation: add them.** It is a natural fit for a week about building reusable code, and "NPV of a portfolio equals the sum of its parts" and "a bootstrapped curve reprices its inputs to zero" are ready-made tests.
 11. **Week position.** Week order is not confirmed. This repository assumes only FM_intro for Python but needs more than FM_intro gives (classes, `zip`, `enumerate`). If it is week 2, NB0 must be gentler (G1, G2, P4); if it follows a week that uses more pandas and plotting, less so. Please confirm where it sits.

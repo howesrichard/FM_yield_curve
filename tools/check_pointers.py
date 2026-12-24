@@ -66,7 +66,7 @@ def main():
     numbered = {path.name[0]: path for path in REPOSITORY.glob("[0-9]_*.ipynb")}
     known = {number: headings(path) for number, path in numbered.items()}
     files = sorted(numbered.values()) + sorted(REPOSITORY.glob("ai_session/*.ipynb"))
-    for pattern in ("*.md", "*.py", "data/*.md", "tests/*.py", "ai_session/*.md"):
+    for pattern in ("*.md", "*.py", "data/*.md", "tests/*.py", "tools/*.py", "ai_session/*.md"):
         files += sorted(REPOSITORY.glob(pattern))
     checked, broken, other_days = 0, [], []
 

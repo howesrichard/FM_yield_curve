@@ -36,8 +36,8 @@ Caveats:           The RBA's titles for the bill series are "EOD 1-month BABs/NC
                    and government bonds are different borrowers, so the step between
                    the 6-month and 2-year yields is not purely an effect of maturity.
                    The RBA describes the bond yields as interpolated.
-                   Redistribution and attribution terms for RBA data are for the course
-                   owner to confirm (see "Terms of use" below).
+                   Source and retrieval date are given above; check the provider's
+                   terms before redistributing (see "Terms of use" below).
 ```
 
 ### bootstrap_inputs_2026-12-16.csv
@@ -65,8 +65,8 @@ Caveats:           Five numbers are published (the 3-month and 6-month bill rate
                    0.25 and 0.5 years stand for nominal 90 and 180-day bills, so that
                    every coupon date is a node of the curve. The 2, 3 and 5-year yields
                    are treated as par bonds with exactly those maturities.
-                   Redistribution and attribution terms for RBA data are for the course
-                   owner to confirm (see "Terms of use" below).
+                   Source and retrieval date are given above; check the provider's
+                   terms before redistributing (see "Terms of use" below).
 ```
 
 ### zero_curve_2026-12-16.csv
@@ -90,16 +90,16 @@ Caveats:           A teaching curve with the simplifications listed in notebook 
                    FM_options (Day 6) holds a byte-for-byte copy of this file, SHA-256
                    5d838994ce043eefdcf17b1209602e26b96ff0957e8126208a030e31e33592d0.
                    If this file is ever rebuilt, both repositories change together.
-                   Redistribution and attribution terms for RBA data are for the course
-                   owner to confirm (see "Terms of use" below).
+                   Source and retrieval date are given above; check the provider's
+                   terms before redistributing (see "Terms of use" below).
 ```
 
 ## Terms of use
 
 Source: Reserve Bank of Australia 2026 (Statistical Tables F1 and F2).
 
-For the course owner to confirm before this repository is shared more widely. The RBA's
-"Copyright and Disclaimer Notice" (<https://www.rba.gov.au/copyright/>, read on 23 December
+Source and retrieval date are given above; check the provider's terms before redistributing. The
+RBA's "Copyright and Disclaimer Notice" (<https://www.rba.gov.au/copyright/>, read on 23 December
 2026) says that:
 
 - most RBA material may be reproduced under a Creative Commons Attribution 4.0 licence if the
@@ -109,9 +109,8 @@ For the course owner to confirm before this repository is shared more widely. Th
 - material shown as having a third-party source may not be reproduced without that third
   party's consent.
 
-The last point matters here: table F1 gives **ASX** as the source of the three bank bill
-series. Whether ASX's terms allow those three numbers to be committed to a course repository
-has not been checked.
+The last point applies to the three bank bill series, because table F1 gives **ASX** as their
+source: for those, check ASX's terms as well as the RBA's.
 
 ## Using these files
 

@@ -72,6 +72,7 @@ Inherits from: nothing.
 
 To change the cash flows of a child of `BankBill` or `Bond`, override the helper
 `_build_cash_flows()`, not `set_cash_flows()`: the constructors and every setter call the helper.
+Because the constructor calls it, set whatever your helper needs before `super().__init__(...)`.
 
 ```python
 flows = CashFlows()

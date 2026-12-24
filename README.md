@@ -39,30 +39,32 @@ Times are a guide, and the instructor may move them.
 | Time | Min | Activity | Notebook and section |
 |---|---|---|---|
 | 09:00 | 15 | Opening: quiz on Day 2, today's outcomes | |
-| 09:15 | 24 | Rates, the bank bill, discount factors | Notebook 1, sections 1 to 5 |
-| 09:39 | 5 | **Hands-on**: the yield of a bill | Notebook 1, exercise 1 |
-| 09:44 | 19 | Zero rates, forward rates, interpolation (ends with 2 minutes **hands-on**) | Notebook 1, sections 6 to 8 |
-| 10:03 | 27 | Your first class | Notebook 2, sections 1 to 4 |
+| 09:15 | 20 | Rates, the bank bill, discount factors | Notebook 1, sections 1 to 5 |
+| 09:35 | 5 | **Hands-on**: the yield of a bill | Notebook 1, exercise 1 |
+| 09:40 | 19 | Zero rates, forward rates, interpolation (ends with 2 minutes **hands-on**) | Notebook 1, sections 6 to 8 |
+| 09:59 | 27 | Your first class | Notebook 2, sections 1 to 4 |
+| 10:26 | 4 | Time in hand | |
 | 10:30 | 15 | *Break* | |
 | 10:45 | 9 | `__repr__`, and rejecting bad input | Notebook 2, sections 5 and 6 |
 | 10:54 | 21 | **Hands-on**: the `Holding` class | Notebook 2, exercises 1 to 3 |
-| 11:15 | 13 | The `CashFlows` class and the module | Notebook 2, sections 7 and 8 |
-| 11:28 | 25 | Inheritance; a bank bill (2 minutes **hands-on**) and a bond | Notebook 3, sections 1 to 3 |
-| 11:53 | 15 | Yield from price with `brentq` (5 minutes **hands-on**) | Notebook 3, section 4 |
-| 12:08 | 8 | Polymorphism; a portfolio | Notebook 3, sections 5 and 6 |
-| 12:16 | 3 | Time in hand | |
-| 12:19 | 11 | `ZeroCurve` and its six rules | Notebook 4, section 1 |
+| 11:15 | 11 | The `CashFlows` class and the module | Notebook 2, sections 7 and 8 |
+| 11:26 | 25 | Inheritance; a bank bill (2 minutes **hands-on**) and a bond | Notebook 3, sections 1 to 3 |
+| 11:51 | 13 | Yield from price with `brentq` (5 minutes **hands-on**) | Notebook 3, section 4 |
+| 12:04 | 5 | Polymorphism; a portfolio | Notebook 3, sections 5 and 6 |
+| 12:09 | 11 | `ZeroCurve` and its six rules | Notebook 4, section 1 |
+| 12:20 | 10 | Time in hand | |
 | 12:30 | 60 | *Lunch* | |
 | 13:30 | 35 | **Lab**: a corporate bond class | Day 3 Lab 1 |
 | 14:05 | 13 | PV and NPV | Notebook 4, sections 2 and 3 |
 | 14:18 | 4 | **Hands-on**: value three payments | Notebook 4, exercise 1 |
 | 14:22 | 20 | Bootstrapping by hand, `YieldCurve`, checking the curve | Notebook 5, sections 1 to 5 |
 | 14:42 | 5 | **Hands-on**: bootstrap a curve yourself | Notebook 5, end of section 5 |
-| 14:47 | 9 | A curve from Reserve Bank data | Notebook 5, section 6 |
-| 14:56 | 4 | Time in hand | |
+| 14:47 | 7 | A curve from Reserve Bank data | Notebook 5, section 6 |
+| 14:54 | 6 | Time in hand | |
 | 15:00 | 15 | *Break* | |
-| 15:15 | 30 | DV01 (3 minutes **hands-on**), duration, Silicon Valley Bank | Notebook 6, sections 1 to 4 |
-| 15:45 | 60 | **AI session 2**: tests first, and context. You write a test before any code exists | [ai_session/](ai_session/AI_2_tests_first_and_context.ipynb) |
+| 15:15 | 22 | DV01 (3 minutes **hands-on**), duration, Silicon Valley Bank | Notebook 6, sections 1 to 4 |
+| 15:37 | 60 | **AI session 2**: tests first, and context. You write a test before any code exists | [ai_session/](ai_session/AI_2_tests_first_and_context.ipynb) |
+| 16:37 | 8 | Time in hand | |
 | 16:45 | 15 | Wrap-up and exit ticket | |
 
 ## Contents
@@ -73,12 +75,12 @@ collapsed solutions. The after-class times are estimates.
 
 | Notebook | In class (Part A) | Min | Going further (Part B) | Min |
 |---|---|---|---|---|
-| [1_rates_discount_factors_and_forwards.ipynb](1_rates_discount_factors_and_forwards.ipynb) | Simple interest and bank bills by days, continuous compounding, discount factors, zero and forward rates, interpolation | 48 | Converting between compounding bases, back-to-back periods, plots of the curve, saving the functions | 80 |
-| [2_classes_and_objects.ipynb](2_classes_and_objects.ipynb) | Classes from zero: `class`, `__init__`, `self`, methods, `__repr__`, rejecting bad input; the `CashFlows` class | 70 | Attributes or methods, `enumerate`, matching floats | 35 |
-| [3_inheritance_bills_and_bonds.ipynb](3_inheritance_bills_and_bonds.ipynb) | Inheritance and overriding, a bank bill, a bond, yield from price with `brentq`, polymorphism, a `Portfolio` | 48 | Three checks of the bond price, `set_price` inside the class, the module's version, simplifications | 55 |
+| [1_rates_discount_factors_and_forwards.ipynb](1_rates_discount_factors_and_forwards.ipynb) | Simple interest and bank bills by days, continuous compounding, discount factors, zero and forward rates, interpolation | 44 | Converting between compounding bases, back-to-back periods, plots of the curve and of the factors, saving the functions | 85 |
+| [2_classes_and_objects.ipynb](2_classes_and_objects.ipynb) | Classes from zero: `class`, `__init__`, `self`, methods, `__repr__`, rejecting bad input; the `CashFlows` class | 68 | Attributes or methods, `enumerate`, matching floats | 35 |
+| [3_inheritance_bills_and_bonds.ipynb](3_inheritance_bills_and_bonds.ipynb) | Inheritance and overriding, a bank bill, a bond, yield from price with `brentq`, polymorphism, a `Portfolio` | 43 | Three checks of the bond price, `set_price` inside the class, the module's version, simplifications, a check of `brentq`, polymorphism at work | 60 |
 | [4_the_zero_curve_class.ipynb](4_the_zero_curve_class.ipynb) | `ZeroCurve` and its six rules, the PV and NPV of cash flows and instruments | 28 | Building a curve class, forward rates, plots, portfolios | 60 |
-| [5_bootstrapping_a_zero_curve.ipynb](5_bootstrapping_a_zero_curve.ipynb) | Bootstrapping by hand, `YieldCurve`, checking a curve, a curve from Reserve Bank of Australia data | 34 | A second bond by hand, limits of the method, par, zero and forward rates, the general bootstrap | 60 |
-| [6_duration_and_dv01.ipynb](6_duration_and_dv01.ipynb) | Bumping the curve, DV01, duration, Silicon Valley Bank | 30 | How good the duration rule of thumb is | 45 |
+| [5_bootstrapping_a_zero_curve.ipynb](5_bootstrapping_a_zero_curve.ipynb) | Bootstrapping by hand, `YieldCurve`, checking a curve, a curve from Reserve Bank of Australia data | 32 | A second bond by hand, limits of the method, reading the curve, par, zero and forward rates, the general bootstrap | 60 |
+| [6_duration_and_dv01.ipynb](6_duration_and_dv01.ipynb) | Bumping the curve, DV01, duration, Silicon Valley Bank | 22 | How good the duration rule of thumb is, a picture of the shift, the DV01 of a portfolio, an invented bank | 55 |
 | [ai_session/AI_2_tests_first_and_context.ipynb](ai_session/AI_2_tests_first_and_context.ipynb) | `pytest`, tests before code, context, a repository instruction file, a first look at an agent | 60 | Writing the function by hand, testing that an error is raised | 20 |
 
 [class_reference.md](class_reference.md) is a reference page, not a lesson: a diagram of the
@@ -96,7 +98,7 @@ folder, beside the modules, so that its imports work.
 
 ## The AI session
 
-**AI session 2: tests first, and context** (15:45, 60 minutes), in
+**AI session 2: tests first, and context** (15:37, 60 minutes), in
 [ai_session/](ai_session/AI_2_tests_first_and_context.ipynb). You learn `pytest`, write a test for a
 function that does not exist yet, ask GitHub Copilot for it with and without the context it needs,
 and write an instruction file that tells an assistant this repository's conventions. The
@@ -109,7 +111,7 @@ file, three sample answers and a finished test file, so the session can be done 
 onward you may use them, for example GitHub Copilot or a chat assistant, on two conditions. You must
 understand your code and be able to explain any line of it when asked. And anything you submit must
 say how you used AI: which tool, for what, and how you checked the result. Never paste API keys,
-passwords or other people's personal information into an assistant. Today's AI session, at 15:45, is
+passwords or other people's personal information into an assistant. Today's AI session, at 15:37, is
 about writing the test before you ask and giving the assistant the context it needs.
 
 ## Getting started in a Codespace
@@ -287,13 +289,13 @@ follow an older reference.
 
 | Old file | New file | Old section: new section |
 |---|---|---|
-| `1_rates_and_compounding.ipynb` | `1_rates_discount_factors_and_forwards.ipynb` | 1: 1; 2: 2; 3: G1; 4: 3; 5: G2 (its table of three conventions is now 4); 6: 5; 7: G7 |
+| `1_rates_and_compounding.ipynb` | `1_rates_discount_factors_and_forwards.ipynb` | 1: 1; 2: 2; 3: G1; 4: 3 (its chart is in G1); 5: G2 (its table of three conventions is now 4); 6: 5 and G8; 7: G7 |
 | `2_zero_rates_forwards_and_interpolation.ipynb` | merged into the file above | 1: 6; 2: G3; 3: 7 and G4; 4: 8; 5: G5; 6: G6 |
 | `3_classes_and_objects.ipynb` | `2_classes_and_objects.ipynb` | 1 to 6: unchanged; 7: G1; 8 and 9: 7 and G2; 10: 8 |
-| `4_inheritance_bills_and_bonds.ipynb` | `3_inheritance_bills_and_bonds.ipynb` | 1 to 6: unchanged, except that the three price checks are G1 (the Day 1 check stays in section 3) and `set_price` inside the class is G2; 7: G3; 8: G4 |
+| `4_inheritance_bills_and_bonds.ipynb` | `3_inheritance_bills_and_bonds.ipynb` | 1 to 6: unchanged, except that the three price checks are G1 (the Day 1 check stays in section 3), `set_price` inside the class is G2, the check of the solver in section 4 is G5, and the worked examples of section 5 are G6; 7: G3; 8: G4 |
 | `5_the_zero_curve_class.ipynb` | `4_the_zero_curve_class.ipynb` | 1: G1; 2: 1 and G2; 3: G3; 4: 2; 5: 3; 6: G4; 7: G5 |
-| `6_bootstrapping_a_zero_curve.ipynb` | `5_bootstrapping_a_zero_curve.ipynb` | 1 to 3: unchanged; 4: G1; 5: 4; 6: 5; 7: G2; 8: 6 and G3; 9: G4; 10: G5; 11: G6 |
-| `7_duration_dv01_and_testing.ipynb` | `6_duration_and_dv01.ipynb` | 1 to 3: unchanged; 4: G1; 5: 4; 6, 7 and exercise 5: `ai_session/AI_2_tests_first_and_context.ipynb` |
+| `6_bootstrapping_a_zero_curve.ipynb` | `5_bootstrapping_a_zero_curve.ipynb` | 1 to 3: unchanged; 4: G1; 5: 4; 6: 5; 7: G2; 8: 6, G3 and G4; 9: G4; 10: G5; 11: G6 |
+| `7_duration_dv01_and_testing.ipynb` | `6_duration_and_dv01.ipynb` | 1 to 3: unchanged, except that the check and chart of the shift are G2 and the DV01 of a portfolio is G3; 4: G1; 5: 4 and G4; 6, 7 and exercise 5: `ai_session/AI_2_tests_first_and_context.ipynb` |
 
 Exercise numbers changed in two notebooks, where the exercise done in class is now exercise 1. All
 other exercises kept their numbers.
