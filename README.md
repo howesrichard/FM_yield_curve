@@ -7,13 +7,23 @@ curve** that you bootstrap from Reserve Bank of Australia yields and then use to
 bills and bonds and to measure interest-rate risk. The day ends with an AI session in which you
 write a test before you ask an assistant for the code.
 
+## The six days
+
+| Day | Repository | Subject |
+|---|---|---|
+| 1 | [FM_intro](https://github.com/howesrichard/FM_intro) | Python, pandas and Git: the tools for the rest of the course |
+| 2 | [FM_equity_research](https://github.com/howesrichard/FM_equity_research) | Data and valuation: prices, financial statements, a discounted cash flow model, Excel and a PDF report |
+| **3 (today)** | **[FM_yield_curve](https://github.com/howesrichard/FM_yield_curve)** | **Classes, bank bills and bonds, and a zero curve bootstrapped from market yields** |
+| 4 | [FM_momentum](https://github.com/howesrichard/FM_momentum) | Backtesting done properly, with momentum as the case study |
+| 5 | [FM_portfolio_optimisation](https://github.com/howesrichard/FM_portfolio_optimisation) | Building portfolios from data, and what goes wrong |
+| 6 | [FM_options](https://github.com/howesrichard/FM_options) | Pricing options three ways, and an introduction to machine learning |
+
 ## Before the day
 
-Day 3 of 6. Day 2 was FM_equity_research and Day 4 is FM_momentum.
-
-- **Pre-work**: the FM_intro app, completed before Day 1.
-- **Day 1 (FM_intro)**: functions, lists and dictionaries, writing and importing a module, pandas
-  and Matplotlib basics, and the bond pricing function of its notebook 6.
+- **Pre-work**: the [FM_intro app](https://howesrichard.github.io/FM_intro/python_basics_app/), completed before
+  Day 1: functions, loops, lists and dictionaries, the terminal and Git.
+- **Day 1 (FM_intro)**: writing and importing a module, pandas and Matplotlib basics, and a function that
+  prices a bond.
 - **Day 2 (FM_equity_research)**: `assert`, `raise`, and how to specify a task for an AI assistant
   and check the answer.
 - No knowledge of classes is assumed. They are taught from zero in notebook 2.
@@ -94,7 +104,8 @@ when you need to look something up.
 **Day 3 Lab 1: a corporate bond class** (13:30, 35 minutes, in pairs). You write a child class of
 `Bond` for a bond whose yield is a reference bond's yield plus a credit spread. The labs are not in
 this repository. The instructor distributes the lab on the day; save it in this repository's top
-folder, beside the modules, so that its imports work.
+folder, beside the modules, so that its imports work. Git ignores it there, so your answers are not
+committed by accident.
 
 ## The AI session
 
@@ -111,16 +122,18 @@ file, three sample answers and a finished test file, so the session can be done 
 onward you may use them, for example GitHub Copilot or a chat assistant, on two conditions. You must
 understand your code and be able to explain any line of it when asked. And anything you submit must
 say how you used AI: which tool, for what, and how you checked the result. Never paste API keys,
-passwords or other people's personal information into an assistant. Today's AI session, at 15:37, is
-about writing the test before you ask and giving the assistant the context it needs.
+passwords or other people's personal information into an assistant.
+
+Today's AI session, at 15:37, is about writing the test before you ask and giving the assistant the
+context it needs.
 
 ## Getting started in a Codespace
 
 1. **Open this repository in a Codespace.** On the repository page click the green **Code**
    button, choose the **Codespaces** tab, then **Create codespace on main**. It takes a minute
    or two to start, and it installs the libraries in `requirements.txt` for you.
-2. **Open the first notebook**, `1_rates_discount_factors_and_forwards.ipynb`. When VS Code asks for a
-   kernel, choose **Python 3**.
+2. **Open the first notebook**, `1_rates_discount_factors_and_forwards.ipynb`. When VS Code asks for a kernel,
+   choose **Python 3**.
 3. **If an import fails** with `ModuleNotFoundError`, open a terminal
    (menu **Terminal > New Terminal**), run the line below, then restart the kernel.
 
@@ -237,13 +250,13 @@ The package holds the three modules only. It does not include the files in `data
   beyond the last node, usually because a bond has a cash flow later than the curve ends.
 - **`ValueError: coupon is a rate written as a decimal`**: `Bond` takes `coupon=0.05`, not
   `coupon=5` or a dollar amount.
-- **An error you do not understand**: read the last line of the traceback first (Day 1,
-  notebook 1).
+- **An error you do not understand**: read the last line of the traceback first (Day 1).
 - Otherwise ask the instructor, or the person next to you.
 
 ## Glossary additions
 
-Terms new today. "Library", "module" and "package" keep their Day 1 meanings: the three
+Terms new today. They add to the glossaries of the earlier days. The basics (ticker, library, module,
+notebook, Codespace) are in the FM_intro README. "Library", "module" and "package" keep their Day 1 meanings: the three
 `.py` files here are modules, and the thing another repository installs with pip is a package.
 
 | Term | Meaning in this course |
@@ -272,7 +285,7 @@ Terms new today. "Library", "module" and "package" keep their Day 1 meanings: th
 | **bootstrapping** | Building a zero curve one maturity at a time from instrument prices, shortest first. |
 | **interpolation** | Estimating a value between two nodes. Today: log-linear in the discount factor, which holds the forward rate constant between nodes. |
 | **PV / NPV** | Present value of the cash flows received; that value minus the price paid. |
-| **basis point** | One hundredth of one per cent: 0.0001. |
+| **basis point** | One hundredth of one per cent, 0.0001: 10 basis points is 0.10%. |
 | **DV01** | The dollar fall in value for a one basis point rise in rates. |
 | **duration** | The percentage fall in value for a one percentage point rise in rates, in years. |
 | **root finding** | Finding the input at which a function equals zero, here with `scipy.optimize.brentq`. |

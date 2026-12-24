@@ -8,7 +8,7 @@ notebooks, the Markdown files, the modules, the tests and the tools, and checks:
 2. "section M" and "exercise M" on their own, inside a notebook;
 3. links to files in Markdown text.
 
-Pointers to another day ("Day 1 notebook 6, section 11") are listed at the end and
+Pointers to another day ("Day 2 notebook 3, section 8") are listed at the end and
 not checked, because their targets are in other repositories. CONTENT_REVIEW.md is
 left out: it quotes the old notebooks. Run it from anywhere, with no extra library:
 

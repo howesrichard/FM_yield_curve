@@ -20,7 +20,3 @@ Repository = "https://github.com/howesrichard/FM_yield_curve"
 
 [tool.setuptools]
 py-modules = ["instrument_classes", "curve_classes_and_functions", "rate_tools"]
-
-[tool.pytest.ini_options]
-pythonpath = ["."]
-testpaths = ["tests"]
