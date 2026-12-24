@@ -535,8 +535,38 @@ def test_bootstrap_names_the_uncovered_cash_flow_date():
     portfolio.add_bond(bond)
     curve = YieldCurve()
     curve.set_constituent_portfolio(portfolio)
-    with pytest.raises(ValueError, match="cash flow at 1.0 years is beyond the last curve node"):
+    with pytest.raises(ValueError, match="cash flow at 1 year is beyond the last curve node"):
         curve.bootstrap()
+
+
+def test_bootstrap_error_message_uses_short_numbers():
+    bill = BankBill(face_value=100, days=180, ytm=0.05)
+    bond = Bond(face_value=100, maturity=1, coupon=0.06, frequency=2, ytm=0.06)
+    portfolio = Portfolio()
+    portfolio.add_instrument(bill)
+    portfolio.add_instrument(bond)
+    curve = YieldCurve()
+    curve.set_constituent_portfolio(portfolio)
+    with pytest.raises(ValueError) as error_info:
+        curve.bootstrap()
+    message = str(error_info.value)
+    assert "maturing at 1 year:" in message
+    assert "cash flow at 0.5 years is beyond the last curve node (0.493151 years)" in message
+
+
+def test_bootstrap_accepts_a_zero_coupon_bond_beyond_the_last_node():
+    # A zero-coupon bond pays nothing before maturity, so it needs no earlier node
+    bill = BankBill(face_value=100, maturity=0.5, ytm=0.05)
+    zero_coupon_bond = Bond(face_value=100, maturity=2, coupon=0, frequency=1, ytm=0.05)
+    portfolio = Portfolio()
+    portfolio.add_instrument(bill)
+    portfolio.add_instrument(zero_coupon_bond)
+    curve = YieldCurve()
+    curve.set_constituent_portfolio(portfolio)
+    curve.bootstrap()
+    assert curve.maturities == [0, 0.5, 2]
+    assert curve.get_discount_factor(2) == pytest.approx(1 / 1.05 ** 2)
+    assert curve.npv(zero_coupon_bond) == pytest.approx(0, abs=1e-10)
 
 
 def test_bootstrap_rejects_two_instruments_with_one_maturity():
@@ -587,7 +617,7 @@ def test_bootstrap_names_the_gap_in_notebook_6():
     curve = YieldCurve()
     curve.set_constituent_portfolio(portfolio)
     message = (
-        "cannot bootstrap the bond maturing at 2.5 years: its cash flow at 2.0 years is "
+        "cannot bootstrap the bond maturing at 2.5 years: its cash flow at 2 years is "
         "beyond the last curve node"
     )
     with pytest.raises(ValueError, match=message):
@@ -608,3 +638,10 @@ def test_bootstrap_uses_a_subclass_of_bond_as_its_author_wrote_it():
     plain = Bond(100, maturity=1, coupon=0.04, frequency=2, ytm=0.044)
     expected = (plain.price - 1.0 - 2.0 * curve.get_discount_factor(0.5)) / 102.0
     assert curve.get_discount_factor(1) == pytest.approx(expected)
+
+
+def test_np_is_still_a_name_in_the_curve_module():
+    # Older code that star-imports the module may use np from it
+    import curve_classes_and_functions
+
+    assert curve_classes_and_functions.np.isclose(1.0, 1.0)

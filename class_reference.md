@@ -33,7 +33,7 @@ that you pass to it; and a `ZeroCurve` values any `CashFlows` object.
 |---|---|---|
 | `rate_tools.py` | Ten functions for interest-rate arithmetic | `math` |
 | `instrument_classes.py` | `CashFlows`, `BankBill` (written `class Bank_bill`), `Bond`, `Portfolio` | `scipy.optimize.brentq` |
-| `curve_classes_and_functions.py` | `exp_interp`, `ZeroCurve`, `YieldCurve`, `dv01`, `curve_duration`, `zero_curve_from_csv` | `bisect`, `csv`, `math` (all in the standard library) |
+| `curve_classes_and_functions.py` | `exp_interp`, `ZeroCurve`, `YieldCurve`, `dv01`, `curve_duration`, `zero_curve_from_csv` | `bisect`, `csv`, `math` (all in the standard library) and `numpy` (used only when `exp_interp` is given several `x` values at once) |
 
 ```python
 import rate_tools
@@ -140,7 +140,7 @@ Inherits from: `CashFlows`.
 | `set_ytm(ytm)` | nothing; quotes the bond by yield and calculates the price | `ValueError` if `maturity * frequency` is not whole |
 | `set_price(price)` | nothing; quotes the bond by price and solves for the yield with `brentq`; the price is stored exactly as given | `ValueError` if `price <= 0`, or if no yield between -90% and 1000% gives that price |
 | `set_face_value(face_value)` | nothing; then recalculates what was not quoted | `ValueError` if `face_value <= 0` |
-| `set_maturity(maturity)`, `set_frequency(frequency)` | nothing; then recalculates what was not quoted. If `maturity * frequency` is no longer whole, the calculated quantity becomes `None` and the cash flows are emptied until a later setter makes the bond whole | |
+| `set_maturity(maturity)`, `set_frequency(frequency)` | nothing; then recalculates what was not quoted. If `maturity * frequency` is no longer whole, the calculated quantity becomes `None` and the cash flows are emptied until a later setter makes the bond whole | `ValueError` from `set_frequency` if `frequency` is not a positive whole number |
 | `set_coupon(coupon)` | nothing; then recalculates what was not quoted | `ValueError` if `coupon >= 1` or `coupon < 0` |
 | `set_cash_flows()` | nothing; rebuilds the cash flows. Rarely needed, because every setter already does it | `ValueError` if the price is unknown or `maturity * frequency` is not whole |
 | `get_price()`, `get_face_value()`, `get_maturity()`, `get_coupon_rate()`, `get_frequency()`, `get_ytm()` | the matching attribute (`get_coupon_rate()` returns `coupon`). Kept for older code | |
@@ -254,7 +254,7 @@ Plus the four lists of a `ZeroCurve`.
 
 Plus everything `ZeroCurve` has.
 
-Each bond may reach only one new maturity: all its earlier coupon dates must already be nodes.
+Each bond may reach only one new maturity: all its earlier coupon dates must already be covered by the curve (a date between two nodes is interpolated).
 The order in which instruments were added to the portfolio does not matter.
 
 ```python

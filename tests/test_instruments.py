@@ -558,6 +558,30 @@ def test_overridden_adders_are_not_called_by_the_portfolio():
     assert len(portfolio.get_cash_flows()) == 5
 
 
+def test_portfolio_adders_do_not_call_an_overridden_set_cash_flows():
+    class LoudPortfolio(Portfolio):
+        def set_cash_flows(self, note):
+            raise RuntimeError("the base class must not call this")
+
+    portfolio = LoudPortfolio()
+    portfolio.add_bank_bill(BankBill(ytm=0.05))
+    portfolio.add_bond(Bond(100, 1, 0.05, 2, ytm=0.05))
+    portfolio.add_instrument(Bond(100, 2, 0.05, 2, ytm=0.05))
+    assert len(portfolio.get_cash_flows()) == 10
+
+
+def test_bond_set_frequency_rejects_what_the_constructor_rejects():
+    bond = Bond(face_value=100, maturity=3, coupon=0.05, frequency=2, ytm=0.05)
+    for bad_frequency in (0, -2, 2.5):
+        with pytest.raises(ValueError, match="frequency must be a positive whole number"):
+            bond.set_frequency(bad_frequency)
+    # A rejected value leaves the bond as it was
+    assert bond.frequency == 2
+    assert bond.price == pytest.approx(100)
+    bond.set_frequency(1)
+    assert bond.price == pytest.approx(100)
+
+
 # -------------------------------------------------------------- portfolios
 
 def make_notebook_4_portfolio():

@@ -13,7 +13,7 @@ requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "howesrichard"}]
-dependencies = ["scipy>=1.11"]
+dependencies = ["numpy", "scipy>=1.11"]
 
 [project.urls]
 Repository = "https://github.com/howesrichard/FM_yield_curve"

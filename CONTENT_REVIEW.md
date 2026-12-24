@@ -1,6 +1,189 @@
 # Content review: FM_yield_curve
 
-Reviewed 23 December 2026. Content reviewed is `main` at commit `c503301` ("Remove solution to lab 3", 27 January 2026). This file is the only change made to the repository; nothing has been fixed yet, so there is no status table.
+Reviewed 23 December 2026. Content reviewed is `main` at commit `c503301` ("Remove solution to lab 3", 27 January 2026). The findings were then acted on, and the status section directly below says what was done about each one. The findings themselves are kept as written, so that the record of what was wrong survives.
+
+## Status after the rewrite (24 December 2026)
+
+Every finding below was acted on. The work was done in two steps: a first pass of error fixes (commit `1c65943`), then a rebuild of the whole week (seven new notebooks, a third module `rate_tools.py`, `class_reference.md`, a data folder and a test suite). The table says what was done about each finding; the finding text further down is kept as written, so its file names and cell numbers refer to the old files (`c503301`), most of which no longer exist.
+
+Short names in this table: NB1 to NB7 are the new notebooks (`1_rates_and_compounding`, `2_zero_rates_forwards_and_interpolation`, `3_classes_and_objects`, `4_inheritance_bills_and_bonds`, `5_the_zero_curve_class`, `6_bootstrapping_a_zero_curve`, `7_duration_dv01_and_testing`); "s" is a section and "ex" an exercise. "Partly" means part of the finding was left as it was on purpose, and the row says which part and why.
+
+### Errors
+
+| ID | Status | What was done |
+|---|---|---|
+| E1 | Done | `requirements.txt` has no `math`; it lists ipykernel, numpy, pandas, matplotlib, scipy and pytest, and installs cleanly. |
+| E2 | Done | A `ZeroCurve` always holds a discount factor of 1 at time 0 and raises `ValueError` beyond its last node (NB5 s2, tests). |
+| E3 | Done | `npv` sums every (time, amount) pair, so repeated dates are all counted. NB5 s6 asserts that a portfolio's NPV equals the sum of its parts, and `test_portfolio_npv_equals_sum_of_instrument_npvs` pins it. |
+| E4 | Done | NB5 s5 to s6 value each instrument under its own name on its own labelled line. |
+| E5 | Done | The sentence is kept in NB5 s6 and is now backed by the assert. |
+| E6 | Done | README rewritten; every relative link was checked against the files. |
+| E7 | Done | `OVERVIEW_OF_CLASSES.ipynb` deleted and replaced by `class_reference.md`. |
+| E8 | Done | No Graphviz. `images/class_diagram.png` is committed and is drawn by `tools/make_class_diagram.py` with matplotlib. |
+| E9 | Done | No notebook writes to the repository root. NB7 writes its practice test files to `output/`, which is gitignored. |
+| E10 | Done | `matplotlib` is in `requirements.txt`; every notebook imports in one cell near the top. |
+| E11 | Done | No `inplace=True` anywhere; no warnings in any stored output. |
+| E12 | Done | `Bond` works with any whole number of coupon periods (a 1.5-year bond is used in NB6) and rejects part periods. |
+| E13 | Done | `bootstrap()` empties the curve, sorts the instruments, rejects two instruments with one maturity, and raises an error that names the date when a bond has a cash flow beyond the curve (NB6 s7). The general method is NB6 s10 and exercise 5 (optional). |
+| E14 | Done | Nodes are kept sorted, a repeated maturity replaces the node, values outside the curve raise `ValueError`, and getters return Python floats. `exp_interp` checks its inputs. |
+| E15 | Done | NB5 s1 builds a separately named `MiniCurve` draft and then imports the module's `ZeroCurve`; there is no second copy of the class. |
+| E16 | Done | `Bond.set_price` finds the yield with `scipy.optimize.brentq` (NB4 s4), so both classes price from a yield and find a yield from a price. |
+| E17 | Done | Constructors price the instrument, every setter rebuilds the cash flows, and an instrument remembers whether its yield or its price was quoted (NB4 s2). |
+| E18 | Done | `Bond.set_ytm` prices as a sum of discounted cash flows, so a zero yield needs no special case (a test pins 113.50). |
+| E19 | Done | NB1 s6 carries the corrected reciprocal note (1 / 0.96 = 1.041667) and NB2 s4 asserts the relation. |
+| E20 | Done | `ZeroCurve.pv` added beside `npv`; NB5 s5 defines present value and net present value and interprets the sign. |
+| E21 | Done | Diagram redrawn: solid arrows from child to parent for inheritance, labelled dashed arrows for the other relationships. |
+| E22 | Done | NB2 s5 says what log-linear interpolation does give (constant forward rates between nodes, with jumps at the nodes) and names its weakness. The forward staircase is plotted in NB2, NB5 and NB6. |
+| E23 | Done | Wording is "the discount factor at time 0 is 1"; `get_zero_rate(0)` returns the first node's rate (NB2 s6). |
+
+### Gaps
+
+| ID | Status | What was done |
+|---|---|---|
+| G1 | Done | NB3 s1 to s4 build up to a class in steps: objects already used, a three-attribute class, two instances, then `self`. |
+| G2 | Done | `zip` is taught in NB2 s1, `enumerate` in NB3 s9, `isinstance` and `type(x).__name__` in NB4. |
+| G3 | Done | NB4 s1 shows the `AttributeError` that follows from leaving out `super().__init__()`. |
+| G4 | Done | `__repr__` is taught in NB3 s5 and every module class has one. |
+| G5 | Done | Overriding is taught in NB4 s2 with `set_cash_flows`, and practised in NB4 ex 1. |
+| G6 | Done | NB1 s2: simple interest, the bank bill formula, yield to maturity. |
+| G7 | Done | NB4 s3 builds the bond price as a sum and checks it against the annuity formula, a par bond and week 1's 926.40. |
+| G8 | Done | Forward rates: NB2 s3, `rate_tools.forward_rate`, `ZeroCurve.get_forward_rate`, staircase plots, NB2 ex 5 and NB5 ex 4. |
+| G9 | Done | Each term is defined where it is first used, and the README has a glossary. |
+| G10 | Done | Curves are plotted in NB2, NB5, NB6 and NB7. |
+| G11 | Done | NB6 s8 builds a curve from Reserve Bank of Australia yields for 16 December 2026, committed in `data/` with their source recorded in `data/README.md`. |
+| G12 | Partly | Bills are priced by days on actual/365 (NB1 s2, `BankBill(days=...)`). Duration and DV01 are NB7 s1 to s4. Accrued interest, clean and dirty prices and the Australian Government bond formula are named as out of scope in the simplification boxes (NB4 s8, NB6 s11, README), which is Decision 14 option (b). |
+| G13 | Done | NB4 s7 moves from the notebook classes to the module, with a pointer to week 1 and the "restart the kernel" rule. |
+| G14 | Partly | Taught, not removed. NB3 s9 shows an exact-match lookup failing (`0.1 * 3` is not `0.3`) and NB5 s7 repeats the caution. The curve's getters interpolate, so a maturity that misses a node by a rounding error still gets the right value; `CashFlows.get_cash_flow` still matches exactly and returns `None` on a near miss. |
+| G15 | Done | NB3 s7 says plainly what getters and setters do and do not protect. |
+| G16 | Done | `tests/` holds 119 tests; NB7 s6 teaches `pytest`. |
+| G17 | Done | NB6 s6 checks that the curve reprices every input to zero; NB6 s8 and s9 tabulate, plot and use the curve. |
+| G18 | Done | NB1 s5 has a table of conventions and the conversion functions; the basis of each kind of rate (bill yield, bond yield, zero rate) is stated where it is used. |
+| G19 | Done | Par yields: NB6 s9, with par, zero and forward curves on one chart. |
+| G20 | Done | NB1 s5 and `rate_tools.py`: conversions between any two bases, with docstrings and tests. |
+
+### Sequencing and structure
+
+| ID | Status | What was done |
+|---|---|---|
+| S1 | Done | One numbered sequence, 1 to 7. |
+| S2 | Done | The two rate notebooks come first; each notebook's "Before you start" names what it needs. |
+| S3 | Done | Discount and accumulation factors are defined in NB1 s6, before interpolation in NB2 s4. |
+| S4 | Done | The four time-value notebooks are merged into two. |
+| S5 | Done | The module classes are a superset of the notebook classes, and NB4 s7 asserts that the two give the same prices and cash flows. |
+| S6 | Done | No notebook holds its own copy of `ZeroCurve` or `exp_interp`. |
+| S7 | Done | `Portfolio` is NB4 s6, before the notebook's single recap. |
+| S8 | Done | NB6 s2 to s6 bootstrap by hand, one step per cell, before the class does it. |
+| S9 | Done | `class_reference.md`, linked from the README. |
+
+### Pedagogy
+
+| ID | Status | What was done |
+|---|---|---|
+| P1 | Done | README follows the course order: where the week fits, what to know before starting, set-up, contents with times, glossary. |
+| P2 | Done | Every notebook opens with learning objectives and "Before you start". |
+| P3 | Done | Every notebook has two or three "Predict the output" prompts and five exercises (three core, two optional) with collapsed solutions. Every solution was executed. |
+| P4 | Done | Classes are taught over two notebooks (NB3, NB4), each term where it is demonstrated. |
+| P5 | Done | NB3 s2 starts from the problem that classes solve, before any syntax. |
+| P6 | Done | NB4 s6 names both relationships (is-a and has-a); `Portfolio.add_instrument` added. |
+| P7 | Done | NB4 s6 says the cash flow list is not netted; netting by date is NB4 ex 4 (optional). |
+| P8 | Done | NB5 s2 shows the curve's rules one cell at a time, with labelled output. |
+| P9 | Done | NB5 s5 to s6: every output is labelled and interpreted. |
+| P10 | Partly | NB3 s7 teaches the trade-off and the notebooks read attributes directly. The getters and setters stay in the module because older code and the labs call them. |
+| P11 | Done | No analogy boxes; plain sentences. |
+| P12 | Done | NB6 s3 to s8 work the bootstrap equation with numbers and show the result as a table and a chart. |
+| P13 | Partly | Every example passes `frequency` and most bonds are semi-annual. The default stays `frequency=4`, because changing it would change the result of older calls. |
+| P14 | Done | NB1 and NB2 have objectives, worked examples and exercises. |
+| P15 | Done | NB2 s2 to s3 show how continuously compounded rates for back-to-back periods combine, weighted by time. |
+| P16 | Done | NB1 s1 uses a dictionary of frequencies and one term for each idea. |
+| P17 | Done | Module, class and method docstrings throughout; `pycodestyle --max-line-length=100` and `pyflakes` report nothing. |
+| P18 | Partly | Notebook 6 is named for bootstrapping a zero curve. The class keeps the name `YieldCurve`, explained in NB6 s5, because older code imports it. |
+| P19 | Done | Every notebook was executed in place from a fresh kernel, top to bottom; the stored outputs are those outputs. |
+| P20 | Done | NB2 s4 and NB5 s2 describe the method as a constant forward rate between nodes. |
+| P21 | Done | NB6 opens with "what trades, and what is quoted, is yields", and makes no claim about what is or is not published. |
+| P22 | Done | The unsupported lists of applications are gone; duration is taught in NB7. |
+
+### Polish
+
+| ID | Status | What was done |
+|---|---|---|
+| X1 | Partly | Notebooks are named `N_snake_case.ipynb`. The module file names are unchanged because the labs import them. |
+| X2 | Partly | `BankBill` is the name used in every notebook and in `repr`; it is a second name for the class, which is still written `class Bank_bill` so that older code keeps working. |
+| X3 | Partly | `get_accumulation_factor` added and used; `get_AtMat` and the `AtMats` attribute stay for older code. |
+| X4 | Done | One fixed form of import line in every notebook. |
+| X5 | Done | Stray comments removed. |
+| X6 | Done | Comments agree with the code. |
+| X7 | Done | The stray `+` is gone; `Portfolio` builds its cash flows in a private helper. |
+| X8 | Done | No unused imports (`brentq` in NB6 is used only by the optional exercise 5, and the notebook says so). |
+| X9 | Done | Comments rewritten; column names are consistent (`maturity`, `amount`, `zero_rate`, `discount_factor`). |
+| X10 | Done | Text rewritten; each cell was read for typing errors. No spell-checker was run. |
+| X11 | Done | Australian spelling; "cash flow" as two words. |
+| X12 | Done | One level-1 title and numbered level-2 sections in every notebook. |
+| X13 | Done | "Standard library" is used only for modules that are in it. |
+| X14 | Done | Negative money prints as `-$100.00`. |
+| X15 | Done | `tabulate` is not used. |
+| X16 | Done | `pyproject.toml` has real metadata, `requires-python = ">=3.10"` and the two libraries the modules import; `pip install` of the repository was tested in a clean environment. |
+| X17 | Done | `.gitignore` covers `.venv/`, `*.egg-info/`, `.env`, `output/`, caches and build folders, and no longer ignores the class diagram. |
+| X18 | Done | Double quotes in all code. |
+| X19 | Done | README boilerplate removed. |
+| X20 | Done | Titles and wording corrected in the README and `class_reference.md`. |
+| X21 | Done | Descriptive object names. |
+| X22 | Done | f-strings only. |
+
+### Decisions
+
+The fourteen questions under "Decisions needed" were settled as follows.
+
+| Decision | Outcome |
+|---|---|
+| 1 | Both: object-oriented programming is the method and a bootstrapped zero curve is the product. |
+| 2 | Option (b): seven notebooks in one sequence, with a reference page. |
+| 3 | Exercises with collapsed solutions in every notebook. |
+| 4 | Option (a): a committed image, corrected. |
+| 5 | Old names stay and keep working; PEP 8 names are added beside them and used in the notebooks. |
+| 6 | The portfolio keeps a plain list; netting is an optional exercise. |
+| 7, 8 | No action was taken on the git history or the `2025` branch. Both are still for the course owner. |
+| 9 | Real Reserve Bank of Australia yields, committed with their date and source. |
+| 10 | Tests added, and taught in NB7. |
+| 11 | This is week 3. It assumes weeks 1 and 2 and teaches classes from nothing. |
+| 12 | The curve holds time 0 with a discount factor of 1, is flat in the zero rate before its first node and raises an error beyond its last. |
+| 13 | The minimum fix in the class; the general method as optional material (NB6 s10, ex 5). |
+| 14 | Option (b): bills by days on actual/365 and a stated list of simplifications. |
+
+### Changes that older code will notice
+
+`FM_labs` installs this repository and was not available, so it has not been tested against these modules. Every name that could be imported before can still be imported (including `np` from `curve_classes_and_functions`), and the notebooks recovered from this repository's history run on the new modules. The behaviour below is different from the modules at `c503301`, in each case because the old behaviour was one of the errors above.
+
+1. Constructors price: `Bank_bill(ytm=0.05).price` is 98.7654, not 100, and `Bank_bill(price=98)` has a yield (E17).
+2. After a yield has been quoted, changing the maturity, face value, coupon or frequency reprices at that yield. After a price has been quoted, the price is kept and the yield is recalculated (E17).
+3. Cash flow lists are built automatically, and `set_cash_flows()` replaces the list instead of appending to it (E13, E17). Cash flows added by hand to an instrument are lost at the next rebuild.
+4. A `ZeroCurve` always starts with the time-0 node, so `maturities`, `zero_rates`, `AtMats`, `discount_factors` and `get_zero_curve()` have one more leading element for curves built by hand, and `get_zero_rate(0)` is the first node's rate, not 0 (E2, E23). `get_nodes()` leaves time 0 out.
+5. A maturity beyond the last node raises `ValueError`; nodes are sorted and a repeated maturity replaces the node (E14).
+6. `npv` counts every cash flow on a repeated date (E3), so portfolio NPVs differ from the old printed answers.
+7. `bootstrap()` empties the curve first, sorts the instruments and rejects two instruments with one maturity (E13).
+8. `Bond` rejects part coupon periods, a coupon of 1 or more or below 0, a face value that is not positive and a frequency that is not a positive whole number. `Bank_bill` rejects a face value or maturity that is not positive. `add_cash_flow` rejects a negative maturity.
+9. `Bond(price=95).get_ytm()` is the solved yield (it was 0). A bond given neither a yield nor a price is priced at its face value, and its `get_ytm()` is its coupon rate (it was 0).
+10. `exp_interp` raises `ValueError` outside the range of `xs`.
+11. Interpolated getters return a Python `float`, not a `numpy.float64`.
+
+### Not done, or left for the course owner
+
+- **`FM_labs`** has not been updated or tested against the new modules (see the list above).
+- **Lab solutions in the git history and the `2025` branch** (Decisions 7 and 8): no action.
+- **Redistribution of the Reserve Bank of Australia data** in `data/`: the source and retrieval date are recorded in `data/README.md`; the terms of use are for the course owner to confirm.
+- **Market detail left out on purpose**: accrued interest, clean and dirty prices, the Australian Government bond pricing formula, business-day adjustment, and separate curves for bank and government paper. Each is named in the notebooks' simplification boxes.
+- **The ASX guide's second worked value.** The guide prints $24,665,495.33 for a $25,000,000 bill at 5.50% for 90 days. Its own formula gives $24,665,495.3372, which rounds to $24,665,495.34, so that figure is not used as a check. The value that is used, $987,821.38, agrees to the cent.
+
+### How the rewrite was checked
+
+- `python -m pytest`: 119 tests pass. The modules and tests are clean under `pycodestyle --max-line-length=100` and `pyflakes`.
+- Each of the seven notebooks was executed in place from a fresh kernel with `jupyter nbconvert --execute` and no `--allow-errors`. The only error outputs are in the 13 cells tagged `raises-exception`, each labelled in the notebook as deliberate. The folder names of the build machine were then replaced in the stored tracebacks by `/workspaces/FM_yield_curve/` and `.../site-packages/`; nothing else in the outputs was edited.
+- Every collapsed solution was executed on a copy of the notebooks.
+- An independent verification recomputed the printed numbers without importing the repository's modules, compared the data files with the Reserve Bank of Australia tables they were built from, and checked the Silicon Valley Bank figures in NB7 against the two Federal Reserve pages cited there.
+- Not checked: a real Codespace, Python versions other than 3.13, and the current `FM_labs`.
+
+---
+
+## The review
 
 This report merges two independent reviews of the same commit:
 

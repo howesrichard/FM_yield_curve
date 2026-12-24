@@ -387,10 +387,7 @@ class Bond(CashFlows):
         self._check_coupon(coupon)
         if face_value <= 0:
             raise ValueError(f"face_value must be positive, got {face_value}")
-        if frequency <= 0 or frequency != round(frequency):
-            raise ValueError(
-                f"frequency must be a positive whole number of coupons a year, got {frequency}"
-            )
+        self._check_frequency(frequency)
         self.face_value = face_value
         self.maturity = maturity
         self.coupon = coupon
@@ -425,6 +422,13 @@ class Bond(CashFlows):
     # Private helpers. The constructor and the setters call only these, never
     # the public set_ methods, so a child class can override any public method
     # without breaking its parent.
+
+    def _check_frequency(self, frequency):
+        """Raise ValueError unless frequency is a positive whole number."""
+        if frequency <= 0 or frequency != round(frequency):
+            raise ValueError(
+                f"frequency must be a positive whole number of coupons a year, got {frequency}"
+            )
 
     def _check_coupon(self, coupon):
         """Raise ValueError unless coupon looks like a rate written as a decimal."""
@@ -594,7 +598,11 @@ class Bond(CashFlows):
         self._reprice()
 
     def set_frequency(self, frequency):
-        """Set the number of coupons per year, then recalculate whatever was not quoted."""
+        """Set the number of coupons per year, then recalculate whatever was not quoted.
+
+        Raises ValueError if frequency is not a positive whole number.
+        """
+        self._check_frequency(frequency)
         self.frequency = frequency
         self._reprice()
 

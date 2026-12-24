@@ -15,6 +15,11 @@ import bisect
 import csv
 import math
 
+# NumPy is used by exp_interp when it is given several x values at once. The
+# name np has always been part of this module, and older code that writes
+# "from curve_classes_and_functions import *" may rely on it, so it stays.
+import numpy as np
+
 
 def _interpolate_one(xs, ys, x):
     """Interpolate one point log-linearly. xs and ys are already checked lists of floats."""
@@ -68,13 +73,18 @@ def exp_interp(xs, ys, x):
 
     if isinstance(x, (list, tuple)) or getattr(x, "ndim", 0) > 0:
         # Several x values: interpolate each in turn and return an array
-        import numpy
-
-        points = numpy.asarray(x, dtype=float)
+        points = np.asarray(x, dtype=float)
         results = [_interpolate_one(xs, ys, float(point)) for point in points.ravel()]
-        return numpy.array(results).reshape(points.shape)
+        return np.array(results).reshape(points.shape)
 
     return _interpolate_one(xs, ys, float(x))
+
+
+def _format_years(years):
+    """Return a time in years as text for a message: "1 year", "2.5 years", "0.493151 years"."""
+    if years == 1:
+        return "1 year"
+    return f"{years:g} years"
 
 
 def _cash_flow_pairs(cash_flows):
@@ -499,18 +509,23 @@ class YieldCurve(ZeroCurve):
         future_flows = sorted(flow for flow in bond.get_cash_flows() if flow[0] > 0)
         if not future_flows:
             raise ValueError(
-                f"the bond maturing at {maturity} years has no future cash flows, "
+                f"the bond maturing at {_format_years(maturity)} has no future cash flows, "
                 f"so it cannot be bootstrapped"
             )
         last_node = self.maturities[-1]
         # Value the cash flows before the final one on the curve built so far
         value_of_earlier_flows = 0.0
         for date, amount in future_flows[:-1]:
+            if amount == 0:
+                # Nothing is paid on this date (a zero-coupon bond), so no
+                # discount factor is needed for it
+                continue
             if date > last_node:
                 raise ValueError(
-                    f"cannot bootstrap the bond maturing at {maturity} years: its cash flow "
-                    f"at {date} years is beyond the last curve node ({last_node} years). "
-                    f"Add an instrument that matures at {date} years."
+                    f"cannot bootstrap the bond maturing at {_format_years(maturity)}: "
+                    f"its cash flow at {_format_years(date)} is beyond the last curve node "
+                    f"({_format_years(last_node)}). "
+                    f"Add an instrument that matures at {_format_years(date)}."
                 )
             value_of_earlier_flows += amount * self.get_discount_factor(date)
         final_amount = future_flows[-1][1]

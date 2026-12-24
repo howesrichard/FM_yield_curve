@@ -11,7 +11,7 @@ import rate_tools
 
 
 def test_bill_price():
-    # The worked example in the ASX pricing guide: $1,000,000, 90 days, 5.00%
+    # A value worked in the ASX pricing guide: $1,000,000, 90 days, 5.00%
     assert round(rate_tools.bill_price(1_000_000, 0.05, 90), 2) == 987821.38
     assert rate_tools.bill_price(500_000, 0.0522, 180) == pytest.approx(487451.79, abs=0.005)
     assert rate_tools.bill_price(100, 0.0494, 90) == pytest.approx(98.7966, abs=1e-4)
